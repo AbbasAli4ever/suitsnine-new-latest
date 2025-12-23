@@ -33,6 +33,21 @@ const AssessmentSection = () => {
     });
   };
 
+  const handleBackClick = () => {
+    if (questionsRef.current) {
+      // Animate slide out to the right
+      gsap.to(questionsRef.current, {
+        x: '100%',
+        opacity: 0,
+        duration: 1.2,
+        ease: 'power3.out',
+        onComplete: () => {
+          setShowQuestions(false);
+        },
+      });
+    }
+  };
+
   return (
     <>
       {/* Outer container for padding and light background color (matching the image's background) */}
@@ -93,7 +108,7 @@ const AssessmentSection = () => {
           className="fixed inset-0 z-50 overflow-auto"
           style={{ willChange: 'transform, opacity' }}
         >
-          <Question />
+          <Question onBack={handleBackClick} />
         </div>
       )}
     </>

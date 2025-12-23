@@ -7,7 +7,7 @@ const navigationItems = [
   { label: "Home", href: "/" },
   { label: "Our Results", href: "/#results" },
   { label: "About Us", href: "/#about" },
-  { label: "Contact Us", href: "/#contact" },
+  { label: "Contact Us", href:"https://wa.me/447366162658"},
 ];
 
 export const Navbar = (): JSX.Element => {

@@ -110,7 +110,11 @@ const questions: QuestionData[] = [
   },
 ];
 
-export const Question = (): JSX.Element => {
+type QuestionProps = {
+  onBack?: () => void;
+};
+
+export const Question = ({ onBack }: QuestionProps): JSX.Element => {
   // State
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [answers, setAnswers] = useState<Record<number, string>>({});
@@ -388,11 +392,40 @@ export const Question = (): JSX.Element => {
         <div className="flex flex-col w-full mt-2 items-center px-4 sm:px-6 lg:px-4 py-4 sm:py-6 lg:py-4 gap-6 sm:gap-8">
           {/* Progress Indicator */}
           <div className="flex flex-col w-full max-w-[1140px] items-start gap-2">
-            <div className="inline-flex items-start">
-              <div className="[font-family:'Inter',Helvetica] font-normal text-black text-[36px] sm:text-[48px] lg:text-[58.6px] text-center tracking-[-1.5px] sm:tracking-[-2px] lg:tracking-[-2.34px] leading-[normal]">
-                /
-                <span ref={questionNumberRef}>01</span>
+            <div className="flex items-center justify-between w-full">
+              <div className="inline-flex items-start">
+                <div className="[font-family:'Inter',Helvetica] font-normal text-black text-[36px] sm:text-[48px] lg:text-[58.6px] text-center tracking-[-1.5px] sm:tracking-[-2px] lg:tracking-[-2.34px] leading-[normal]">
+                  /
+                  <span ref={questionNumberRef}>01</span>
+                </div>
               </div>
+
+              {/* Back Button */}
+              {onBack && (
+                <button
+                  onClick={onBack}
+                  className="flex items-center gap-2 px-4 py-2 rounded-full bg-white hover:bg-gray-100 border border-gray-300 transition-all duration-300 hover:shadow-md active:scale-95"
+                  aria-label="Go back"
+                >
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    className="rotate-180"
+                  >
+                    <path
+                      d="M9 18l6-6-6-6"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                  <span className="text-sm sm:text-base font-medium">Back</span>
+                </button>
+              )}
             </div>
 
             {/* Progress Bar */}

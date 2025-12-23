@@ -12,7 +12,11 @@ const helpLinks = [
   "Account",
   "Terms & Condition",
 ];
-const socialLinks = ["Facebook", "Instagram", "Twitter", "LinkedIn"];
+const socialLinks = [
+  { name: "LinkedIn", url: "https://www.linkedin.com/company/suitsnine/" },
+  { name: "Instagram", url: "https://www.instagram.com/suitsnine/" },
+  { name: "Facebook", url: "https://www.facebook.com/profile.php?id=61585233526767" },
+];
 
 export const FooterSection = () => {
   return (
@@ -74,7 +78,11 @@ export const FooterSection = () => {
                       </h3>
                       <ul className="[font-family:'Inter',Helvetica] font-normal text-headings text-md sm:text-base tracking-[0.40px] leading-8 sm:leading-10 md:leading-[46.5px]">
                         {socialLinks.map((link, index) => (
-                          <li key={index}>{link}</li>
+                          <li key={index}>
+                            <a href={link.url} target="_blank" rel="noopener noreferrer" className="hover:underline">
+                              {link.name}
+                            </a>
+                          </li>
                         ))}
                       </ul>
                     </TextFade>

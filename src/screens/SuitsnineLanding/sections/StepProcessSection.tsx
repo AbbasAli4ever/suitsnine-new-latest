@@ -209,7 +209,7 @@ export const StepProcessSection = () => {
   return (
     <section
       ref={sectionRef}
-      className="flex flex-col w-full max-w-[1440px] -mt-[200px] pb-16 md:py-24 lg:py-32 xl:pt-40 xl:pb-16 justify-center mx-auto items-center relative"
+      className="flex flex-col w-full max-w-[1440px]  pb-16 md:py-24 lg:py-32 xl:pt-40 xl:pb-16 justify-center mx-auto items-center relative"
 
     >
       <div className="relative w-full">
