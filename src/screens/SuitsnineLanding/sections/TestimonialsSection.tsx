@@ -41,7 +41,7 @@ export const TestimonialsSection = ()  => {
     >
    
 
-      <div className="relative w-full bg-[#f0f1ff]">
+      <div className="relative w-full">
         <div className="flex justify-center py-0 sm:pb-[100px] sm:pt-[0px] px-4">
           <div className="w-full max-w-[1290px] grid grid-cols-1 lg:grid-cols-2 gap-12 py-10 sm:py-40">
             <div className="flex flex-col items-start gap-8 lg:gap-10">
