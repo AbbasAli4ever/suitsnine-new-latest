@@ -117,7 +117,7 @@ export  const PlatformsSection = () => {
             return (
               <div
                 key={index}
-                className={`py-5 px-14 flex items-center justify-center ${isMobileWhite ? "bg-white" : "bg-[#f0f3ff]"} border border-[#eeeffc]`}
+                className={`py-8 px-14 flex items-center justify-center ${isMobileWhite ? "bg-white" : "bg-[#f0f3ff]"} border border-[#eeeffc]`}
               >
                 <Image
                   src={logo}

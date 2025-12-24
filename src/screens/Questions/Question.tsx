@@ -4,6 +4,7 @@ import Image from "next/image";
 import { gsap } from "gsap";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 gsap.registerPlugin();
 
@@ -115,6 +116,8 @@ type QuestionProps = {
 };
 
 export const Question = ({ onBack }: QuestionProps): JSX.Element => {
+  const router = useRouter();
+
   // State
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [answers, setAnswers] = useState<Record<number, string>>({});
@@ -233,7 +236,8 @@ export const Question = ({ onBack }: QuestionProps): JSX.Element => {
     tl.set(
       questionNumberRef.current,
       {
-        innerText: nextIndex + 1 < 10 ? `0${nextIndex + 1}` : `${nextIndex + 1}`,
+        innerText:
+          nextIndex + 1 < 10 ? `0${nextIndex + 1}` : `${nextIndex + 1}`,
         y: 30,
       },
       0.3
@@ -254,7 +258,7 @@ export const Question = ({ onBack }: QuestionProps): JSX.Element => {
     tl.to(
       progressBarRef.current,
       {
-        width: `${((nextIndex) / questions.length) * 100}%`,
+        width: `${(nextIndex / questions.length) * 100}%`,
         duration: 2,
         ease: "power2.inOut",
       },
@@ -304,7 +308,10 @@ export const Question = ({ onBack }: QuestionProps): JSX.Element => {
   };
 
   // Click Handlers
-  const handleGridClick = (platform: PlatformLogo, event: React.MouseEvent<HTMLDivElement>) => {
+  const handleGridClick = (
+    platform: PlatformLogo,
+    event: React.MouseEvent<HTMLDivElement>
+  ) => {
     if (isAnimating) return;
 
     const target = event.currentTarget;
@@ -395,8 +402,7 @@ export const Question = ({ onBack }: QuestionProps): JSX.Element => {
             <div className="flex items-center justify-between w-full">
               <div className="inline-flex items-start">
                 <div className="[font-family:'Inter',Helvetica] font-normal text-black text-[36px] sm:text-[48px] lg:text-[58.6px] text-center tracking-[-1.5px] sm:tracking-[-2px] lg:tracking-[-2.34px] leading-[normal]">
-                  /
-                  <span ref={questionNumberRef}>01</span>
+                  /<span ref={questionNumberRef}>01</span>
                 </div>
               </div>
 
@@ -509,12 +515,16 @@ export const Question = ({ onBack }: QuestionProps): JSX.Element => {
                         className={`
                           relative flex items-center gap-3 sm:gap-4 px-4 sm:px-6 py-4 sm:py-5
                           rounded-[30px] sm:rounded-[40px]
-                          ${idx % 2 === 0 ? 'bg-white' : 'bg-[#d4ebf5]'}
+                          ${idx % 2 === 0 ? "bg-white" : "bg-[#d4ebf5]"}
                           border border-transparent
                           hover:scale-105 hover:shadow-[0px_4px_16px_rgba(0,0,0,0.08)]
                           active:scale-95
                           transition-all duration-300
-                          ${selectedOption === answer.id ? "shadow-[0px_4px_20px_rgba(104,63,217,0.3)] border-[#683fd9]" : ""}
+                          ${
+                            selectedOption === answer.id
+                              ? "shadow-[0px_4px_20px_rgba(104,63,217,0.3)] border-[#683fd9]"
+                              : ""
+                          }
                         `}
                       >
                         {/* Numbered Circle */}
@@ -565,7 +575,9 @@ export const Question = ({ onBack }: QuestionProps): JSX.Element => {
         {showResults && (
           <div className="results-screen fixed inset-0 flex items-center justify-center bg-[linear-gradient(0deg,rgba(255,255,255,1)_0%,rgba(182,225,246,1)_100%)] z-50 px-4">
             <div className="results-card bg-white bg-[url('/resultBG.png')] bg-center bg-cover bg-no-repeat rounded-[30px] sm:rounded-[40px] p-6 sm:p-8 md:p-12 shadow-2xl w-full max-w-[500px] sm:max-w-[600px] md:max-w-[700px] h-auto sm:h-[350px] md:h-[370px] text-center flex flex-col items-center justify-center">
-              <h3 className="text-base sm:text-lg md:text-xl font-bold mt-4 sm:mt-6 md:mt-10">Congratulations!</h3>
+              <h3 className="text-base sm:text-lg md:text-xl font-bold mt-4 sm:mt-6 md:mt-10">
+                Congratulations!
+              </h3>
 
               <div className="percentage-number text-[40px] sm:text-[50px] md:text-[60px] font-bold ">
                 99%
@@ -576,23 +588,48 @@ export const Question = ({ onBack }: QuestionProps): JSX.Element => {
                 <br />
                 Get in touch to make it happen!
               </p>
-<Link
-                            href="https://wa.me/447366162658"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-              <Button
-          variant="orange"
-          size="xl"
-          icon="/buttonarrow.png"
-          iconAlt="arrow"
-          iconWidth={24}
-          iconHeight={24}
-          className="text-sm sm:text-base md:text-lg px-6 sm:px-8"
-        >
-          Contact Now
-        </Button>
-        </Link>
+
+              <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 w-full max-w-[400px]">
+                <Link
+                  href="https://wa.me/447366162658"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1"
+                >
+                  <Button
+                    variant="orange"
+                    size="xl"
+                    icon="/buttonarrow.png"
+                    iconAlt="arrow"
+                    iconWidth={24}
+                    iconHeight={24}
+                    className="text-sm sm:text-base md:text-lg px-6 sm:px-8 w-full"
+                  >
+                    Contact Now
+                  </Button>
+                </Link>
+
+                <div className="flex-1">
+                  <Link
+                    href="/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1"
+                  >
+                    <Button
+                      variant="secondary"
+                      size="xl"
+                      icon="/buttonarrow.png"
+                      iconAlt="arrow"
+                      iconWidth={24}
+                      iconHeight={24}
+                      className="text-sm sm:text-base md:text-lg px-6 sm:px-8 w-full cursor-pointer"
+                    >
+                      Back to Home
+                    </Button>
+                  </Link>
+                </div>
+              </div>
             </div>
           </div>
         )}
