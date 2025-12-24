@@ -100,7 +100,7 @@ export const AboutUsSection = () => {
   return (
     <section
       ref={sectionRef}
-      id="about"
+      id="aboutus"
       className="w-full bg-[linear-gradient(90deg,rgba(31,44,143,1)_0%,rgba(9,13,41,1)_100%)] h-screen xl:h-[1200px]"
     >
       <div className="relative w-full max-w-[1440px] mx-auto h-screen xl:h-[1200px] flex items-center justify-center overflow-hidden">
