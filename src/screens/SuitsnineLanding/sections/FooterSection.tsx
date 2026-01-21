@@ -15,6 +15,16 @@ const helpLinks = [
   { name: "Terms & Condition", },
 ];
 
+const offices = [
+  {
+    name: "Hong Kong Office",
+    address: "RM03, 24/F, HO KING COMM CTR, 2-16 FAYUEN ST, MONG KOK HONG KONG, Mong Kok, Hong Kong",
+  },
+  {
+    name: "Dubai Office",
+    address: "Sharjha media city, Al Messaned, Al Mtsannid Suburb, Sharjah, United Arab Emirates",
+  },
+];
 const socialLinks = [
   { name: "LinkedIn", url: "https://www.linkedin.com/company/suitsnine/" },
   { name: "Instagram", url: "https://www.instagram.com/suitsnine/" },
@@ -24,10 +34,10 @@ const socialLinks = [
 export const FooterSection = () => {
   return (
     <footer className="relative w-full bg-transparent mx-auto z-0">
-      <div className="relative w-full bg-[#ffffff] pt-12 sm:pt-20 md:pt-28 lg:pt-32 xl:pt-[217px] pb-12 sm:pb-20 md:pb-28 lg:pb-32 xl:pb-[147px]">
+      <div className="relative w-full bg-[#ffffff] pt-12 sm:pt-20 md:pt-28 lg:pt-32 xl:pt-[217px] pb-0 sm:pb-20 md:pb-28 lg:pb-32 xl:pb-[0px]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-12 lg:px-20 xl:px-[150px]">
           <div className="flex flex-col gap-8 sm:gap-10 md:gap-12 xl:gap-[45px]">
-            <div className="flex flex-col lg:flex-row items-start gap-8 sm:gap-10 md:gap-16 lg:gap-20 xl:gap-[434.25px]">
+            <div className="flex flex-col lg:flex-row items-start gap-8 sm:gap-10 md:gap-16 lg:gap-20 xl:gap-24">
               <div className="flex items-center gap-[5.08px] w-full lg:w-auto justify-start lg:justify-start">
                 <img
                   className="w-48 sm:w-40 md:w-48 lg:w-72 h-auto"
@@ -105,13 +115,29 @@ export const FooterSection = () => {
                     </TextFade>
                   </nav>
 
+         <div className="w-full sm:w-[280px]" data-aos="fade-up" data-aos-duration="2000">
+                    <TextFade direction="up">
+                      <h3 className="[font-family:'Inter',Helvetica] font-bold text-headings text-xl sm:text-2xl tracking-[0] leading-[27px] mb-4 sm:mb-6 md:mb-[31px]">
+                        Offices
+                      </h3>
+                      <div className="[font-family:'Inter',Helvetica] font-normal text-headings text-sm sm:text-base tracking-[0.40px] leading-6 sm:leading-7">
+                        {offices.map((office, index) => (
+                          <div key={index} className="mb-4">
+                            <p className="font-semibold">{office.name}</p>
+                            <p className="text-gray-600">{office.address}</p>
+                          </div>
+                        ))}
+                      </div>
+                    </TextFade>
+                  </div>
+               
                 </div>
               </div>
             </div>
 
             <div className="relative">
-              <Separator className="mb-6 sm:mb-8 md:mb-[33px]" />
-              <TextFade direction="up">
+              <Separator className="" />
+              <TextFade direction="up" className="py-6">
                 <p className="[font-family:'Inter',Helvetica] font-normal text-xs sm:text-sm md:text-[15px] leading-tight sm:leading-[15px] text-left">
                   <span className="text-[#00021d] tracking-[0] leading-[22.5px]">
                     © 2023 Suitsnine All rights reserved
