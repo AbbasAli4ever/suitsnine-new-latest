@@ -11,8 +11,9 @@ import Link from "next/link";
 
 // The original scrolling numbers were complex for a static display,
 // so we'll use the static numbers visible in the image.
-const HAPPY_CUSTOMERS_VALUES = [141, 257, 389, 512, 673];
-const SUCCESS_RATE_VALUES = [14, 28, 42, 56, 70];
+const HAPPY_CUSTOMERS = 1000;
+const SUCCESS_RATE = 90;
+
 // Placeholder for the image source. Replace 'placeholder-image.jpg' with the actual path.
 const IMAGE_SRC = "/Subtract.png"; 
 
@@ -20,20 +21,7 @@ export const RecoveryPartnerSection = () => {
   const [currentCustomerValue, setCurrentCustomerValue] = useState(0);
   const [currentRateValue, setCurrentRateValue] = useState(0);
 
-  useEffect(() => {
-    const customerInterval = setInterval(() => {
-      setCurrentCustomerValue((prev) => (prev + 1) % HAPPY_CUSTOMERS_VALUES.length);
-    }, 2000); // Change every 2 seconds
 
-    const rateInterval = setInterval(() => {
-      setCurrentRateValue((prev) => (prev + 1) % SUCCESS_RATE_VALUES.length);
-    }, 2000); // Change every 2 seconds
-
-    return () => {
-      clearInterval(customerInterval);
-      clearInterval(rateInterval);
-    };
-  }, []);
 
   return (
     // Outer section container
@@ -83,7 +71,7 @@ export const RecoveryPartnerSection = () => {
                 <div className="flex flex-col gap-0 sm:gap-2">
                   <span className="text-4xl sm:text-5xl font-semibold sm:font-bold text-gray-900 tracking-tighter">
                     <NumberFlow
-                      value={HAPPY_CUSTOMERS_VALUES[currentCustomerValue]}
+                        value={HAPPY_CUSTOMERS}
                       format={{ notation: 'compact' }}
                       trend={1}
                     />+
@@ -91,9 +79,9 @@ export const RecoveryPartnerSection = () => {
                   <p className="text-lg sm:text-xl font-normal sm:font-medium text-gray-900">
                     Happy Customers
                   </p>
-                  <p className="text-base text-gray-500">
+                  {/* <p className="text-base text-gray-500">
                     In the first 30 days
-                  </p>
+                  </p> */}
                 </div>
               </TextFade>
 
@@ -102,7 +90,7 @@ export const RecoveryPartnerSection = () => {
                 <div className="flex flex-col gap-0 sm:gap-2">
                   <span className="text-4xl sm:text-5xl font-semibold sm:font-bold text-gray-900 tracking-tighter">
                     <NumberFlow
-                      value={SUCCESS_RATE_VALUES[currentRateValue]}
+                     value={SUCCESS_RATE}
                       format={{ notation: 'compact' }}
                       trend={1}
                     />%
@@ -110,9 +98,9 @@ export const RecoveryPartnerSection = () => {
                   <p className="text-lg sm:text-xl font-normal sm:font-medium text-gray-900">
                     Success rate
                   </p>
-                  <p className="text-base text-gray-500">
+                  {/* <p className="text-base text-gray-500">
                     In the first 30 days
-                  </p>
+                  </p> */}
                 </div>
               </TextFade>
             </div>
@@ -141,7 +129,7 @@ export const RecoveryPartnerSection = () => {
               {/* Button Overlay (Positioned based on image) */}
               <div className="absolute -bottom-1 sm:bottom-0 left-[33px] sm:left-[75px] transform -translate-x-1/4">
               <Link
-  href="https://wa.me/447366162658"
+  href="https://api.whatsapp.com/send?phone=447848102776"
   target="_blank"
   rel="noopener noreferrer"
 >

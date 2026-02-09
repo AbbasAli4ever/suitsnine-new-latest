@@ -19,72 +19,84 @@ export const AboutUsSection = () => {
   const videoElementRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
 
+
+
   useLayoutEffect(() => {
-    const paragraphs = [
-      { ref: p1Ref, text: "At Suitsnine, we specialize in recovering, held, frozen, or delayed funds from major processors such as PayPal, Stripe, Checkout.com, Wise, Revolut, QuickBooks, Shopify, Airwallex, Mercury, Amazon, and more." },
-      { ref: p2Ref, text: "Your Reliable Partner in Payment Recovery & Risk Management" },
-      { ref: p3Ref, text: "We unite legal, payment, and risk experts with leading platform partners to help businesses recover funds, resolve account issues, and secure reliable processing, delivering fast, effective solutions that keep operations running smoothly." },
-    ];
+  const paragraphs = [
+    {
+      ref: p1Ref,
+      text: "At Suitsnine, we specialize in recovering, held, frozen, or delayed funds from major processors such as PayPal, Stripe, Checkout.com, Wise, Revolut, QuickBooks, Shopify, Airwallex, Mercury, Amazon, and more.",
+      static: true, // 👈 always visible
+    },
+    {
+      ref: p2Ref,
+      text: "Your Reliable Partner in Payment Recovery & Risk Management",
+      static: false,
+    },
+    {
+      ref: p3Ref,
+      text: "We unite legal, payment, and risk experts with leading platform partners to help businesses recover funds, resolve account issues, and secure reliable processing, delivering fast, effective solutions that keep operations running smoothly.",
+      static: false,
+    },
+  ];
 
-    let allWords: HTMLElement[] = [];
+  let animatedWords: HTMLElement[] = [];
 
-    paragraphs.forEach(({ ref, text }) => {
-      if (!ref.current) return;
+  paragraphs.forEach(({ ref, text, static: isStatic }) => {
+    if (!ref.current) return;
 
-      const words = text.split(" ");
-      ref.current.innerHTML = words
-        .map((w) => `<span class="word" style="color:#40527b">${w}</span>`)
-        .join(" ");
+    const words = text.split(" ");
+    ref.current.innerHTML = words
+      .map(
+        (w) =>
+          `<span class="word" style="color:${isStatic ? "#ffffff" : "#40527b"}">${w}</span>`
+      )
+      .join(" ");
 
-      // FIX: Convert NodeListOf<Element> → HTMLElement[]
+    if (!isStatic) {
       const wordNodes = Array.from(
         ref.current.querySelectorAll(".word")
       ) as HTMLElement[];
+      animatedWords.push(...wordNodes);
+    }
+  });
 
-      allWords.push(...wordNodes);
-    });
+  const tl = gsap.timeline({
+    scrollTrigger: {
+      trigger: sectionRef.current,
+      start: "center center",
+      end: "+=4500",
+      pin: true,
+      scrub: 1,
+    },
+  });
 
-    // PIN SECTION IN MIDDLE OF SCREEN
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: sectionRef.current,
-        start: "center center", // ✨ Pin in center of screen
-        end: "+=4500", // Extended for smoother video animation
-        pin: true,
-        scrub: 1, // Adds slight smoothing to scrub
-      },
-    });
-
-    // Step 1: Text color change animation
-    tl.to(allWords, {
-      color: "#ffffff",
-      duration: 1.5,
-      stagger: 0.15,
-      ease: "power1.inOut",
-    })
-    // Step 2: Content slides up and video comes from bottom
-    .to(contentRef.current, {
-      y: "-100%",
-      opacity: 0,
-      duration: 2,
-      ease: "power1.inOut",
-    }, "+=0.5") // Increased delay after text animation
-    .fromTo(videoRef.current,
+  // Animate ONLY non-static text
+  tl.to(animatedWords, {
+    color: "#ffffff",
+    duration: 1.5,
+    stagger: 0.15,
+    ease: "power1.inOut",
+  })
+    .to(
+      contentRef.current,
       {
-        y: "100%",
+        y: "-100%",
         opacity: 0,
-      },
-      {
-        y: "0%",
-        opacity: 1,
         duration: 2,
         ease: "power1.inOut",
       },
-      "<" // Start at the same time as content sliding up
+      "+=0.5"
+    )
+    .fromTo(
+      videoRef.current,
+      { y: "100%", opacity: 0 },
+      { y: "0%", opacity: 1, duration: 2, ease: "power1.inOut" },
+      "<"
     );
 
-    return () => ScrollTrigger.getAll().forEach((t) => t.kill());
-  }, []);
+  return () => ScrollTrigger.getAll().forEach((t) => t.kill());
+}, []);
 
   const togglePlayPause = () => {
     if (videoElementRef.current) {
@@ -180,7 +192,7 @@ export const AboutUsSection = () => {
             </button>
           </div>
           <Link
-  href="https://wa.me/447366162658"
+  href="https://api.whatsapp.com/send?phone=447848102776"
   target="_blank"
   rel="noopener noreferrer"
 >

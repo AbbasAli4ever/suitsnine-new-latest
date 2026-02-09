@@ -6,7 +6,7 @@ import { useState, useEffect } from "react";
 import { TextFade } from "@/components/animation/TextFade";
 
 export  const PlatformsSection = () => {
-  const values = [147, 250, 189, 312, 205];
+  const values = [15, 20, 25, 30,];
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
 

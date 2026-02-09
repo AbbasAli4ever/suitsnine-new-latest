@@ -6,13 +6,13 @@ import { TextFade } from "@/components/animation/TextFade";
 import Link from "next/link";
 
 const usefulLinks = [
-  { name: "Pricing", url: "#" },
+  // { name: "Pricing", url: "#" },
   { name: "About", url: "#aboutus" },
 ];
 
 const helpLinks = [
-  { name: "Contact us", url: "https://api.whatsapp.com/send/?phone=447366162658&text&type=phone_number&app_absent=0" },
-  { name: "Terms & Condition", },
+  { name: "Contact us", url: "https://api.whatsapp.com/send?phone=447848102776", external: true },
+  { name: "Terms & Condition", url: "/terms-and-conditions", external: false },
 ];
 
 const offices = [
@@ -78,14 +78,20 @@ export const FooterSection = () => {
                       <ul className="[font-family:'Inter',Helvetica] font-normal text-headings text-md sm:text-base tracking-[0.40px] leading-8 sm:leading-10 md:leading-[46.5px]">
                         {helpLinks.map((link, index) => (
                           <li key={index}>
-                            <a
-                              href={link.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="hover:underline"
-                            >
-                              {link.name}
-                            </a>
+                            {link.external ? (
+                              <a
+                                href={link.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="hover:underline"
+                              >
+                                {link.name}
+                              </a>
+                            ) : (
+                              <Link href={link.url} className="hover:underline">
+                                {link.name}
+                              </Link>
+                            )}
                           </li>
                         ))}
                       </ul>
@@ -140,7 +146,7 @@ export const FooterSection = () => {
               <TextFade direction="up" className="py-6">
                 <p className="[font-family:'Inter',Helvetica] font-normal text-xs sm:text-sm md:text-[15px] leading-tight sm:leading-[15px] text-left">
                   <span className="text-[#00021d] tracking-[0] leading-[22.5px]">
-                    © 2023 Suitsnine All rights reserved
+                    © 2026 Suitsnine All rights reserved
                   </span>
                 </p>
               </TextFade>

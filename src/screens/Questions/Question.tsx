@@ -591,7 +591,7 @@ export const Question = ({ onBack }: QuestionProps): JSX.Element => {
 
               <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 w-full max-w-[400px]">
                 <Link
-                  href="https://wa.me/447366162658"
+                  href="https://api.whatsapp.com/send?phone=447848102776"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex-1"

@@ -24,12 +24,13 @@ const faqItems = [
       "We recover held, frozen, or delayed funds from major payment processors, guaranteed, or you don't pay.",
       duration: "1500",
   },
-  {
-    question: "How long does it take?",
-    answer:
-      "We recover held, frozen, or delayed funds from major payment processors, guaranteed, or you don't pay.",
-      duration: "1800",
-  },
+ {
+  question: "How long does it take?",
+  answer:
+    "In most situations, funds are successfully recovered within 1–2 weeks.",
+  duration: "1800",
+},
+
 ];
 
 export const TestimonialsSection = ()  => {
@@ -56,7 +57,7 @@ export const TestimonialsSection = ()  => {
 
             {/* Orange Button */}
             <Link
-              href="https://wa.me/447366162658"
+              href="https://api.whatsapp.com/send?phone=447848102776"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -132,7 +133,7 @@ export const TestimonialsSection = ()  => {
                       </div>
                     </TextFade>
                     <Link
-                                  href="https://wa.me/447366162658"
+                                  href="https://api.whatsapp.com/send?phone=447848102776"
                                   target="_blank"
                                   rel="noopener noreferrer"
                                 >

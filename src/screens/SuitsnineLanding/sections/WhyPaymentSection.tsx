@@ -206,7 +206,7 @@ export const WhyPaymentSection = () => {
                       </div>
                     </TextFade>
                     <Link
-  href="https://wa.me/447366162658"
+  href="https://api.whatsapp.com/send?phone=447848102776"
   target="_blank"
   rel="noopener noreferrer"
 >

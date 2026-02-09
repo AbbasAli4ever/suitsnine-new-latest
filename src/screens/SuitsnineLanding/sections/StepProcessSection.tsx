@@ -13,46 +13,47 @@ const processSteps = [
   {
     title: "Intake & Authorization",
     description:
-      "Complete our intake form and sign a Power of Attorney to allow our legal team to represent you effectively.",
+      "Complete a brief intake form and sign a Power of Attorney, allowing our legal team to act on your behalf and begin the process immediately.",
     image: "/tick.png",
   },
   {
     title: "Compliance First",
     description:
-      "We ensure your account complies with platform guidelines by implementing proven, recommended practices. such as adding post purchase chargeback protection flows. putting together a risk assestment etc.",
+      "We bring your account into full compliance with platform guidelines by applying proven best practices, including post-purchase chargeback protection, risk mitigation flows, and overall account optimization.",
     image: "/step-2.png",
-    },
+  },
   {
     title: "Risk Assessment & Legal Notice",
     description:
-      "Our team makes a thorough risk assessment, and our legal partner drafts and sends an official notice to open your case.",
-      image: "/step-3.png",
+      "Our team conducts a detailed risk assessment, after which our legal partner prepares and sends a formal legal notice to initiate your case.",
+    image: "/step-3.png",
   },
   {
     title: "Secondary Review",
     description:
-      "We provide you with customized guidance to initiate a second review on your account and review your account, ensuring the best chance for resolution.",
-      image: "/step-4.png",
+      "You receive tailored guidance to submit a strong second review request while we closely analyze your account to maximize the chances of a successful resolution.",
+    image: "/step-4.png",
   },
   {
     title: "Timeline & Updates",
     description:
-      "First responses from platforms typically arrive within 14 days, detailing reinstatement, release, reserve changes, or the next steps, etc.",
-      image: "/step-2.png",
+      "Initial responses from platforms typically arrive within 14 days, outlining reinstatement decisions, fund releases, reserve updates, or required next steps.",
+    image: "/step-2.png",
   },
   {
     title: "Final Escalation",
     description:
-      "If unresolved, we pursue further escalation using all available options to achieve the best possible outcome.",
-      image: "/step-3.png",
+      "If the issue remains unresolved, we escalate the case using all available channels and strategies to achieve the best possible outcome.",
+    image: "/step-3.png",
   },
   {
-    title: "More processors",
+    title: "Additional Processors",
     description:
-      "Since we would have got you compliant we can get you set up with some of our partnered processors to get you some other ones so you never go down",
-      image: "/step-4.png",
+      "Once compliance is achieved, we help onboard you with our trusted processing partners—ensuring redundancy so your business stays operational without interruption.",
+    image: "/step-4.png",
   },
 ];
+
 export const StepProcessSection = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const stepNumberRef = useRef<HTMLDivElement>(null);

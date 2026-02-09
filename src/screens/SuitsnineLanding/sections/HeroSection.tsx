@@ -10,79 +10,75 @@ import Link from "next/link";
 export const HeroSection = () => {
   const headingRef = useRef(null);
   const subtextRef = useRef(null);
-  const frame1Ref  = useRef(null);
-  const frame2Ref  = useRef(null);
-  const frame3Ref  = useRef(null);
+  const frame1Ref = useRef(null);
+  const frame2Ref = useRef(null);
+  const frame3Ref = useRef(null);
 
-  // State for animated numbers
-  const customerValues = [141, 156, 278, 192, 205];
-  const [currentCustomerIndex, setCurrentCustomerIndex] = useState(0);
+const customers = 1000;
+const successRate = 90;
 
-  const successRateValues = [95, 89, 96, 99, 88];
-  const [currentSuccessIndex, setCurrentSuccessIndex] = useState(0);
+  // GSAP animation
+  useEffect(() => {
+    let ctx = gsap.context(() => {
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
 
-// GSAP animation
-useEffect(() => {
-  let ctx = gsap.context(() => {
-    const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+      tl.from(headingRef.current, {
+        y: -60,
+        opacity: 0,
+        duration: 1,
+      })
+        .from(
+          subtextRef.current,
+          {
+            y: 40,
+            opacity: 0,
+            duration: 1,
+          },
+          "-=0.6"
+        )
+        .from(
+          frame1Ref.current,
+          {
+            y: 120,
+            x: -80,
+            opacity: 0,
+            duration: 1.2,
+          },
+          "-=0.5"
+        )
+        .from(
+          frame2Ref.current,
+          {
+            y: 140,
+            opacity: 0,
+            duration: 1.2,
+          },
+          "-=0.9"
+        )
+        .from(
+          frame3Ref.current,
+          {
+            y: 120,
+            x: 80,
+            opacity: 0,
+            duration: 1.2,
+          },
+          "-=0.9"
+        );
+    });
 
-    tl.from(headingRef.current, {
-      y: -60,
-      opacity: 0,
-      duration: 1,
-    })
-      .from(
-        subtextRef.current,
-        {
-          y: 40,
-          opacity: 0,
-          duration: 1,
-        },
-        "-=0.6"
-      )
-      .from(
-        frame1Ref.current,
-        {
-          y: 120,
-          x: -80,
-          opacity: 0,
-          duration: 1.2,
-        },
-        "-=0.5"
-      )
-      .from(
-        frame2Ref.current,
-        {
-          y: 140,
-          opacity: 0,
-          duration: 1.2,
-        },
-        "-=0.9"
-      )
-      .from(
-        frame3Ref.current,
-        {
-          y: 120,
-          x: 80,
-          opacity: 0,
-          duration: 1.2,
-        },
-        "-=0.9"
-      );
-  });
+    return () => ctx.revert();
+  }, []);
 
-  return () => ctx.revert();
-}, []);
+  // Number animation - cycle through values every 2 seconds
+  // useEffect(() => {
+  //   const interval = setInterval(() => {
+  //     setCurrentCustomerIndex((prev) => (prev + 1) % customerValues.length);
+  //     setCurrentSuccessIndex((prev) => (prev + 1) % successRateValues.length);
+  //   }, 2000);
 
-// Number animation - cycle through values every 2 seconds
-useEffect(() => {
-  const interval = setInterval(() => {
-    setCurrentCustomerIndex((prev) => (prev + 1) % customerValues.length);
-    setCurrentSuccessIndex((prev) => (prev + 1) % successRateValues.length);
-  }, 2000);
-
-  return () => clearInterval(interval);
-}, [customerValues.length, successRateValues.length]);
+  //   return () => clearInterval(interval);
+  // }, [customerValues.length, successRateValues.length]);
 
   return (
     <section className="w-full max-w-[1440px] mx-auto pb-4 pt-8 sm:pt-12 sm:pb-28 py-8 px-4 md:px-10 lg:px-20 relative overflow-hidden">
@@ -120,11 +116,11 @@ useEffect(() => {
       >
         Release your <br />
         <span
-  className="italic  text-6xl sm:text-[72px] leading-[50px] sm:leading-[80px] font-['Libre_Caslon_Text'] text-[#0B1F8F]"
->
-  funds {" "}
-</span>
-Fast
+          className="italic  text-6xl sm:text-[72px] leading-[50px] sm:leading-[80px] font-['Libre_Caslon_Text'] text-[#0B1F8F]"
+        >
+          funds {" "}
+        </span>
+        Fast
 
       </h1>
 
@@ -133,7 +129,7 @@ Fast
         ref={subtextRef}
         className="mt-4 text-center text-[#4B4B4B] text-2xl md:text-[18px] max-w-[280px] sm:max-w-xl mx-auto relative z-10"
       >
-        Money stuck with a <br className="block sm:hidden"/>payment processor? <br/>
+        Money stuck with a <br className="block sm:hidden" />payment processor? <br />
         We get it back, guaranteed, or you pay nothing
       </p>
 
@@ -150,14 +146,14 @@ Fast
               className="rounded-full border border-white object-cover z-0"
             />
             <Image
-              src="/person.jpg"
+              src="/u1.svg"
               alt=""
               width={40}
               height={40}
               className="rounded-full border border-white object-cover -z-1"
             />
             <Image
-              src="/person.jpg"
+              src="/u5.svg"
               alt=""
               width={40}
               height={40}
@@ -166,17 +162,17 @@ Fast
           </div>
           <div>
             <h3 className="text-2xl font-medium tracking-0">
-              <NumberFlow value={customerValues[currentCustomerIndex]}/>+
+              <NumberFlow value={customers}/>+
             </h3>
             <p className="text-gray-600 text-[10px]">Happy Customers</p>
           </div>
         </div>
 
-        <Link
-  href="https://wa.me/447366162658"
-  target="_blank"
-  rel="noopener noreferrer"
->
+        <Link 
+          href="https://api.whatsapp.com/send?phone=447848102776"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           <Button
             variant="orange"
             size="xl"
@@ -189,60 +185,60 @@ Fast
           </Button>
         </Link>
         <div className="flex flex-row gap-8">
-        <div className="sm:hidden flex flex-col-reverse sm:flex-row text-center items-center gap-1 sm:gap-2">
-          {/* Three overlapping avatars */}
-          <div className="flex items-center -space-x-3">
-            <Image
-              src="/person.jpg"
-              alt=""
-              width={40}
-              height={40}
-              className="rounded-full border border-white object-cover z-0"
-            />
-            <Image
-              src="/person.jpg"
-              alt=""
-              width={40}
-              height={40}
-              className="rounded-full border border-white object-cover -z-1"
-            />
-            <Image
-              src="/person.jpg"
-              alt=""
-              width={40}
-              height={40}
-              className="rounded-full border border-white object-cover -z-10"
-            />
+          <div className="sm:hidden flex flex-col-reverse sm:flex-row text-center items-center gap-1 sm:gap-2">
+            {/* Three overlapping avatars */}
+            <div className="flex items-center -space-x-3">
+              <Image
+                src="/person.jpg"
+                alt=""
+                width={40}
+                height={40}
+                className="rounded-full border border-white object-cover z-0"
+              />
+              <Image
+                src="/u1.svg"
+                alt=""
+                width={40}
+                height={40}
+                className="rounded-full border border-white object-cover -z-1"
+              />
+              <Image
+                src="/u5.svg"
+                alt=""
+                width={40}
+                height={40}
+                className="rounded-full border border-white object-cover -z-10"
+              />
+            </div>
+            <div>
+              <h3 className="text-3xl sm:text-2xl font-medium tracking-0">
+                <NumberFlow value={customers}/>+
+              </h3>
+              <p className="text-gray-600 text-[16px]">Happy Customers</p>
+            </div>
           </div>
-          <div>
-            <h3 className="text-3xl sm:text-2xl font-medium tracking-0">
-              <NumberFlow value={customerValues[currentCustomerIndex]}/>+
-            </h3>
-            <p className="text-gray-600 text-[16px]">Happy Customers</p>
+          <div className="flex flex-col-reverse sm:flex-row text-center items-center gap-1 sm:gap-2">
+            <Image
+              src="/icons1.png"
+              alt=""
+              width={50}
+              height={50}
+              className="object-contain w-[40px] h-[40px] sm:w-[50px] sm:h-[50px] "
+            />
+            <div>
+              <h3 className="text-3xl sm:text-2xl font-medium tracking-0 ">
+                <NumberFlow value={successRate} />%
+              </h3>
+              <p className="text-gray-600 text-[16px] sm:text-[10px]">Success rate</p>
+            </div>
           </div>
-        </div>
-        <div className="flex flex-col-reverse sm:flex-row text-center items-center gap-1 sm:gap-2">
-          <Image
-            src="/icons1.png"
-            alt=""
-            width={50}
-            height={50}
-            className="object-contain w-[40px] h-[40px] sm:w-[50px] sm:h-[50px] "
-          />
-          <div>
-            <h3 className="text-3xl sm:text-2xl font-medium tracking-0 ">
-              <NumberFlow value={successRateValues[currentSuccessIndex]} />%
-            </h3>
-            <p className="text-gray-600 text-[16px] sm:text-[10px]">Success rate</p>
-          </div>
-        </div>
         </div>
       </div>
 
       {/* Bottom frames */}
       <div className="flex justify-center items-start h-[300px] md:h-[350px] mt-0 sm:mt-[50px] ml-0 xl:ml-5 relative w-full z-10 overflow-visible sm:overflow-hidden">
         <div ref={frame1Ref} className="flex absolute top-3 md:top-7 -left-[235px] sm:left-[150px]">
-           <Image
+          <Image
             src="/Hero1.png"
             alt="frame2"
             width={280}
@@ -262,7 +258,7 @@ Fast
         </div>
 
         <div ref={frame3Ref} className="flex absolute top-3 md:top-7 -right-[235px] sm:right-[150px]">
-           <Image
+          <Image
             src="/Hero3.png"
             alt="frame2"
             width={280}
