@@ -7,7 +7,7 @@ import Link from "next/link";
 
 const usefulLinks = [
   // { name: "Pricing", url: "#" },
-  { name: "About", url: "#aboutus" },
+  { name: "About Us", url: "#aboutus" },
 ];
 
 const helpLinks = [

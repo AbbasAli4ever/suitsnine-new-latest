@@ -112,13 +112,14 @@ export const AboutUsSection = () => {
   return (
     <section
       ref={sectionRef}
-      id="aboutus"
+     
       className="w-full bg-[linear-gradient(90deg,rgba(31,44,143,1)_0%,rgba(9,13,41,1)_100%)] h-screen xl:h-[1200px]"
     >
       <div className="relative w-full max-w-[1440px] mx-auto h-screen xl:h-[1200px] flex items-center justify-center overflow-hidden">
       <div className="w-full h-full relative pb-0 sm:pb-[100px] ">
         {/* Content that slides up */}
         <div
+         id="aboutus"
           ref={contentRef}
           className="absolute inset-0 flex justify-center items-center py-[150px] px-4"
         >
