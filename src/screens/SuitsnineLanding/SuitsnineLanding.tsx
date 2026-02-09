@@ -29,7 +29,7 @@ export const SuitsnineLanding = (): JSX.Element => {
       <AssessmentSection />
       <RecoveryPartnerSection />
       <StepProcessSection />
-      <TrustedSection />
+      {/* <TrustedSection /> */}
       <TestimonialsSection />
       <FooterSection />
     </div>
