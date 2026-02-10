@@ -95,7 +95,7 @@ const AssessmentSection = () => {
             className="border border-white"
             onClick={handleButtonClick}
           >
-            Let Us help You
+            Assess Your Case
           </Button>
 
         </div>

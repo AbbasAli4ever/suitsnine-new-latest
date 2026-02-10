@@ -102,7 +102,7 @@ export const StepProcessSection = () => {
           tl.to(
             currentStep,
             {
-              y: -400,
+              y: -100,
               opacity: 0,
               scale: 0.9,
               duration: 1,
@@ -129,7 +129,7 @@ export const StepProcessSection = () => {
             tl.to(
               currentImage,
               {
-                y: -400,
+                y: -100,
                 opacity: 0,
                 scale: 0.9,
                 duration: 1,
@@ -210,11 +210,8 @@ export const StepProcessSection = () => {
   return (
     <section
       ref={sectionRef}
-      className="flex flex-col w-full max-w-[1440px]  pb-16 md:py-24 lg:py-32 xl:pt-40 xl:pb-16 justify-center mx-auto items-center relative"
-
-    >
-      <div className="relative w-full">
-        <div className="flex flex-col w-full max-w-[1140px] justify-end sm:justify-start items-center sm:items-start gap-4 md:gap-6 mx-auto pt-[340px] sm:pt-[150px] h-[20%] px-4">
+      className="flex flex-col w-full max-w-[1440px]  pb-16 md:py-24 lg:py-32 xl:pt-40 xl:pb-16 justify-center mx-auto items-center relative">
+      <div className="flex flex-col w-full max-w-[1140px] justify-end sm:justify-start items-center sm:items-start gap-4 md:gap-6 mx-auto pt-[340px] sm:pt-[150px] h-[20%] px-4 ">
           <div className="relative w-full" data-aos="fade-up" data-aos-duration="1500">
             <TextFade className="flex flex-col items-center gap-3 md:gap-4 relative w-full" direction="up">
               <h2 className="text-4xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-extrabold text-center leading-[30px] sm:leading-normal">
@@ -228,8 +225,8 @@ export const StepProcessSection = () => {
               </p>
             </TextFade>
           </div>
-        </div>
-
+      </div>
+      <div className="relative w-full ">
         <div className="flex flex-col md:flex-row justify-center items-center md:items-center gap-6 md:gap-8 lg:gap-12 xl:gap-[50px] px-4 py-8 md:py-12 lg:py-16 xl:py-[5%]">
           <div className="inline-flex h-[30px] md:h-[150px] lg:h-[180px] xl:h-[210px] items-center relative">
             <div className="relative w-fit [font-family:'Open_Sans',Helvetica] font-normal text-headings text-[56px] md:text-[42px] lg:text-[50px] xl:text-[58.6px] text-center tracking-[-1.5px] md:tracking-[-1.8px] lg:tracking-[-2.1px] xl:tracking-[-2.34px] leading-[normal] whitespace-nowrap">
@@ -248,7 +245,7 @@ export const StepProcessSection = () => {
             </div>
           </div>
 
-          <div className="relative  w-[180px] h-[200px] sm:w-[200px] sm:h-[320px] md:w-[220px] md:h-[350px] lg:w-[240px] lg:h-[380px] xl:w-[250px] xl:h-[400px]">
+          <div className="relative  w-[180px] h-[200px] sm:w-[200px] sm:h-[320px] md:w-[220px] md:h-[350px] lg:w-[240px] lg:h-[380px] xl:w-[250px] xl:h-[400px] ">
             {processSteps.map((step, index) => (
               <img
                 key={index}
@@ -261,7 +258,9 @@ export const StepProcessSection = () => {
             ))}
           </div>
 
-          <div className="relative flex flex-col items-center justify-center w-full sm:w-[400px] md:w-[420px] lg:w-[480px] xl:w-[550px] h-[200px] ">
+          <div className="relative flex flex-col items-center justify-center w-full sm:w-[400px] md:w-[420px] lg:w-[480px] xl:w-[550px] h-[200px]">
+
+            
             {processSteps.map((step, index) => (
               <div
                 key={index}

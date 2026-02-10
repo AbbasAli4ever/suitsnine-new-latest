@@ -129,22 +129,22 @@ export const RecoveryPartnerSection = () => {
               {/* Button Overlay (Positioned based on image) */}
               <div className="absolute -bottom-1 sm:bottom-0 left-[33px] sm:left-[75px] transform -translate-x-1/4">
               <Link
-  href="https://api.whatsapp.com/send?phone=447848102776"
-  target="_blank"
-  rel="noopener noreferrer"
->
-               <Button
-          variant="orange"
-          size="xl"
-          icon="/buttonarrow.png"
-          iconAlt="arrow"
-          iconWidth={24}
-          iconHeight={24}
-          className="scale-75 sm:scale-100"
-        >
-          Let Us help You
-        </Button>
-        </Link>
+                href="https://api.whatsapp.com/send?phone=447848102776"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                    <Button
+                variant="orange"
+                size="xl"
+                icon="/buttonarrow.png"
+                iconAlt="arrow"
+                iconWidth={24}
+                iconHeight={24}
+                className="scale-75 sm:scale-100"
+              >
+                Start Your Recovery
+              </Button>
+              </Link>
               </div>
             </div>
             

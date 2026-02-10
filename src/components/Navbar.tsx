@@ -56,7 +56,7 @@ export const Navbar = (): JSX.Element => {
             rel="noopener noreferrer">
             <button className="relative p-[2px] rounded-[99px] bg-[linear-gradient(90deg,#1F2C8F,#EE952D)] hover:opacity-90 transition-opacity">
               <span className="block rounded-[99px] bg-white px-4 py-2.5 text-black font-semibold text-base font-inter">
-                Let Us Help You
+                Begin Recovery
               </span>
             </button>
           </Link>
@@ -129,7 +129,7 @@ export const Navbar = (): JSX.Element => {
                 onClick={closeMenu}>
                 <button className="relative p-[2px] rounded-[99px] bg-[linear-gradient(90deg,#1F2C8F,#EE952D)] hover:opacity-90 transition-opacity">
                   <span className="block rounded-[99px] bg-[#f0f3ff] px-3 py-2 sm:px-4 sm:py-2.5 text-black font-semibold text-sm sm:text-base font-inter whitespace-nowrap">
-                    Let Us Help You
+                    Begin Recovery 
                   </span>
                 </button>
 

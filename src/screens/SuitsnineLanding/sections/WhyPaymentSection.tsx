@@ -206,22 +206,22 @@ export const WhyPaymentSection = () => {
                       </div>
                     </TextFade>
                     <Link
-  href="https://api.whatsapp.com/send?phone=447848102776"
-  target="_blank"
-  rel="noopener noreferrer"
->
-                     <Button
-          variant="orange"
-          size="xl"
-          icon="/buttonarrow.png"
-          iconAlt="arrow"
-          iconWidth={24}
-          iconHeight={24}
-          className="border-[1px] sm:border-2 border-white"
-        >
-          Let Us help You
-        </Button>
-        </Link>
+                      href="https://api.whatsapp.com/send?phone=447848102776"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <Button
+                        variant="orange"
+                        size="xl"
+                        icon="/buttonarrow.png"
+                        iconAlt="arrow"
+                        iconWidth={24}
+                        iconHeight={24}
+                        className="border-[1px] sm:border-2 border-white max-w-[161.2px]"
+                      >
+                        Jump-In
+                      </Button>
+                  </Link>
                 </CardContent>
             </Card>
         </div>

@@ -73,6 +73,7 @@ const config: Config = {
           "Segoe UI Symbol",
           "Noto Color Emoji",
         ],
+        inter: ['var(--font-inter)'],
       },
       keyframes: {
         "accordion-down": {

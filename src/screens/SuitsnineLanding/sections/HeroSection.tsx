@@ -81,7 +81,7 @@ const successRate = 90;
   // }, [customerValues.length, successRateValues.length]);
 
   return (
-    <section className="w-full max-w-[1440px] mx-auto pb-4 pt-8 sm:pt-12 sm:pb-28 py-8 px-4 md:px-10 lg:px-20 relative overflow-hidden">
+    <section className="w-full max-w-[1440px] mx-auto pb-4 pt-8 sm:pt-12 sm:pb-[60px] py-8 px-4 md:px-10 lg:px-20 relative overflow-hidden">
       {/* Background dots image */}
       <Image
         src="/dots-bg.png"
@@ -95,17 +95,19 @@ const successRate = 90;
       {/* Floating badges */}
       <img
         src="/wise-badge.png"
+        alt="wise-badge"
         className="hidden md:block absolute left-[160px] top-[320px] w-28 rotate-[0deg] z-10"
       />
       <img
         src="/stripe-badge.png"
+        alt="stripe-badge"
         className="hidden md:block absolute right-32 top-20 w-20 z-10"
       />
 
       {/* Tag */}
       <div className="flex justify-center relative z-10">
-        <span className="px-16 py-1.5 rounded-full bg-[#E7EAFE] text-[#4A4F7C] text-sm font-medium">
-          Let Us Help You
+        <span className="px-16 py-1.5 rounded-full bg-[#E7EAFE] text-[#00153D] text-sm font-medium">
+          Strategic Recovery For Held Payments
         </span>
       </div>
 
@@ -127,7 +129,7 @@ const successRate = 90;
       {/* Subtext */}
       <p
         ref={subtextRef}
-        className="mt-4 text-center text-[#4B4B4B] text-2xl md:text-[18px] max-w-[280px] sm:max-w-xl mx-auto relative z-10"
+        className="mt-4 text-center font-inter leading-normal lg:tracking-[-0.36px] tracking-[-0.4px] text-[#4B4B4B] lg:text-2xl text-[20px] md:text-[18px] max-w-[280px] sm:max-w-xl mx-auto relative z-10 font"
       >
         Money stuck with a <br className="block sm:hidden" />payment processor? <br />
         We get it back, guaranteed, or you pay nothing
@@ -168,6 +170,19 @@ const successRate = 90;
           </div>
         </div>
 
+        <Link
+          href="https://api.whatsapp.com/send?phone=447848102776"
+          target="_blank"
+          rel="noopener noreferrer"
+          >
+          <button className="relative p-[2px] rounded-[99px] bg-[linear-gradient(90deg,#1F2C8F,#EE952D)] hover:opacity-90 transition-opacity cursor-pointer">
+            <span className="block rounded-[99px] bg-[#f0f3ff] px-[32px] py-[14px] lg:w-full min-w-[240px] text-black font-semibold text-sm sm:text-base font-inter whitespace-nowrap">
+              Assess Your Case
+            </span>
+          </button>
+
+        </Link>
+
         <Link 
           href="https://api.whatsapp.com/send?phone=447848102776"
           target="_blank"
@@ -181,9 +196,12 @@ const successRate = 90;
             iconWidth={24}
             iconHeight={24}
           >
-            Let Us help You
+            Begin Recovery
           </Button>
         </Link>
+
+        
+
         <div className="flex flex-row gap-8">
           <div className="sm:hidden flex flex-col-reverse sm:flex-row text-center items-center gap-1 sm:gap-2">
             {/* Three overlapping avatars */}
@@ -236,7 +254,7 @@ const successRate = 90;
       </div>
 
       {/* Bottom frames */}
-      <div className="flex justify-center items-start h-[300px] md:h-[350px] mt-0 sm:mt-[50px] ml-0 xl:ml-5 relative w-full z-10 overflow-visible sm:overflow-hidden">
+      <div className="flex justify-center items-start h-[300px] md:h-[400px] mt-0 sm:mt-[50px] ml-0 xl:ml-5 relative w-full z-10 overflow-visible sm:overflow-hidden">
         <div ref={frame1Ref} className="flex absolute top-3 md:top-7 -left-[235px] sm:left-[150px]">
           <Image
             src="/Hero1.png"
