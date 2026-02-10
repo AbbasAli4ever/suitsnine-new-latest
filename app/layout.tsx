@@ -3,6 +3,7 @@ import { Inter, Libre_Caslon_Text, Unbounded, Open_Sans } from "next/font/google
 import "./globals.css";
 import AOSInit from "@/components/AOSInit";
 import { Navbar } from "@/components/Navbar";
+import Script from "next/script";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -44,6 +45,15 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <Script async src="https://www.googletagmanager.com/gtag/js?id=G-GPYD2VR74C" strategy="afterInteractive" />
+        <Script id="google-analytics" strategy="afterInteractive">{`
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-GPYD2VR74C');
+        `}</Script>
+      </head>
       <body
         className={`${inter.variable} ${libreCaslon.variable} ${unbounded.variable} ${openSans.variable}`}
       >
