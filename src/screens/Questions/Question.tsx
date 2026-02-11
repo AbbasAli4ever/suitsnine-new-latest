@@ -117,6 +117,7 @@ type QuestionProps = {
 
 export const Question = ({ onBack }: QuestionProps): JSX.Element => {
   const router = useRouter();
+const [displayQuestionNumber, setDisplayQuestionNumber] = useState("01");
 
   // State
   const [currentQuestion, setCurrentQuestion] = useState(0);
@@ -402,7 +403,8 @@ export const Question = ({ onBack }: QuestionProps): JSX.Element => {
             <div className="flex items-center justify-between w-full">
               <div className="inline-flex items-start">
                 <div className="[font-family:'Inter',Helvetica] font-normal text-black text-[36px] sm:text-[48px] lg:text-[58.6px] text-center tracking-[-1.5px] sm:tracking-[-2px] lg:tracking-[-2.34px] leading-[normal]">
-                  /<span ref={questionNumberRef}>01</span>
+                 /<span ref={questionNumberRef}>{displayQuestionNumber}</span>
+
                 </div>
               </div>
 

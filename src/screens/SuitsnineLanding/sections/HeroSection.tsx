@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import NumberFlow from '@number-flow/react'
-
+import { Question } from '@/screens/Questions/Question';
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 
@@ -13,10 +13,47 @@ export const HeroSection = () => {
   const frame1Ref = useRef(null);
   const frame2Ref = useRef(null);
   const frame3Ref = useRef(null);
+  const [showQuestions, setShowQuestions] = useState(false);
+  const questionsRef = useRef<HTMLDivElement>(null);
 
 const customers = 1000;
 const successRate = 90;
+ const handleButtonClick = () => {
+    setShowQuestions(true);
 
+    // Wait for next frame to ensure DOM is updated
+    requestAnimationFrame(() => {
+      if (questionsRef.current) {
+        // Set initial position (off-screen to the right)
+        gsap.set(questionsRef.current, {
+          x: '100%',
+          opacity: 0,
+        });
+
+        // Animate slide in from right
+        gsap.to(questionsRef.current, {
+          x: 0,
+          opacity: 1,
+          duration: 1.2,
+          ease: 'power3.out',
+        });
+      }
+    });
+  };
+  const handleBackClick = () => {
+    if (questionsRef.current) {
+      // Animate slide out to the right
+      gsap.to(questionsRef.current, {
+        x: '100%',
+        opacity: 0,
+        duration: 1.2,
+        ease: 'power3.out',
+        onComplete: () => {
+          setShowQuestions(false);
+        },
+      });
+    }
+  };
   // GSAP animation
   useEffect(() => {
     let ctx = gsap.context(() => {
@@ -81,7 +118,8 @@ const successRate = 90;
   // }, [customerValues.length, successRateValues.length]);
 
   return (
-    <section className="w-full max-w-[1440px] mx-auto pb-4 pt-8 sm:pt-12 sm:pb-[60px] py-8 px-4 md:px-10 lg:px-20 relative overflow-hidden">
+    <>
+        <section className="w-full max-w-[1440px] mx-auto pb-4 pt-8 sm:pt-12 sm:pb-[60px] py-8 px-4 md:px-10 lg:px-20 relative overflow-hidden">
       {/* Background dots image */}
       <Image
         src="/dots-bg.png"
@@ -170,18 +208,16 @@ const successRate = 90;
           </div>
         </div>
 
-        <Link
-          href="https://api.whatsapp.com/send?phone=447848102776"
-          target="_blank"
-          rel="noopener noreferrer"
-          >
-          <button className="relative p-[2px] rounded-[99px] bg-[linear-gradient(90deg,#1F2C8F,#EE952D)] hover:opacity-90 transition-opacity cursor-pointer">
+       
+          <button
+           onClick={handleButtonClick}
+          className="relative p-[2px] rounded-[99px] bg-[linear-gradient(90deg,#1F2C8F,#EE952D)] hover:opacity-90 transition-opacity cursor-pointer">
             <span className="block rounded-[99px] bg-[#f0f3ff] px-[32px] py-[14px] lg:w-full min-w-[240px] text-black font-semibold text-sm sm:text-base font-inter whitespace-nowrap">
               Assess Your Case
             </span>
           </button>
 
-        </Link>
+   
 
         <Link 
           href="https://api.whatsapp.com/send?phone=447848102776"
@@ -286,5 +322,17 @@ const successRate = 90;
         </div>
       </div>
     </section>
+      {/* Questions Component with Slide Animation */}
+          {showQuestions && (
+            <div
+              ref={questionsRef}
+              className="fixed inset-0 z-50 overflow-auto"
+              style={{ willChange: 'transform, opacity' }}
+            >
+              <Question onBack={handleBackClick} />
+            </div>
+          )}
+    </>
+
   );
 };
