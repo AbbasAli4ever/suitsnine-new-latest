@@ -30,8 +30,8 @@ const caseStudies = [
 export const SuccessSection = () => {
   return (
     <section
-      className="flex flex-col w-full max-w-[1440px] px-2 sm:px-0 py-10 sm:py-40 justify-center mx-auto  items-center relative"
-      
+      id="results"
+      className="flex flex-col w-full max-w-[1440px] px-2 sm:px-0 py-10 sm:py-40 justify-center mx-auto items-center relative scroll-mt-28 xl:scroll-mt-36"
     >
       {/* Heading */}
       <TextFade direction="up">
@@ -51,7 +51,7 @@ export const SuccessSection = () => {
       {/* Grid */}
       <div className="mt-6 grid grid-cols-1 md:grid-cols-2 w-full max-w-[1150px] gap-5 sm:gap-10">
         {/* Card 1 */}
-        <div className="group cursor-pointer" data-aos="fade-down-right"
+        <div className="group cursor-pointer" data-aos="fade-up-right"
       data-aos-duration="1500">
           <div className="bg-[#ccb4d9] sm:bg-[#F0EBF6] relative rounded-xl h-[240px] sm:h-[350px] pt-8 flex flex-col items-start overflow-hidden transition-shadow duration-300 hover:shadow-2xl">
             <img
@@ -72,7 +72,7 @@ export const SuccessSection = () => {
         </div>
 
         {/* Card 2 */}
-        <div className="group cursor-pointer" data-aos="fade-down-left"
+        <div className="group cursor-pointer" data-aos="fade-up-left"
       data-aos-duration="1500">
           <div className="bg-[#fdc8dc] relative rounded-xl h-[240px] sm:h-[350px] pt-8 flex flex-col items-start overflow-hidden transition-shadow duration-300 hover:shadow-2xl">
             <img

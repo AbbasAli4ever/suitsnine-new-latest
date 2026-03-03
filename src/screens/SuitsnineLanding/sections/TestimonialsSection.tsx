@@ -69,8 +69,9 @@ export const TestimonialsSection = ()  => {
           iconWidth={24}
           iconHeight={24}
           data-aos="fade-right" data-aos-duration="1500"
+          className="w-[280px]"
         >
-          Let Us help You
+          Get Free Assessment
         </Button>
         </Link>
 
@@ -147,7 +148,7 @@ export const TestimonialsSection = ()  => {
                              className="border border-white"
                              data-aos="fade-up" data-aos-duration="1500"
                            >
-                             Book a Consultation
+                             Get Free Analysis
                            </Button>
                            </Link>
                   </CardContent>

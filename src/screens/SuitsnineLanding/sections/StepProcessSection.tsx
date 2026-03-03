@@ -65,10 +65,12 @@ export const StepProcessSection = () => {
     if (!sectionRef.current || !stepNumberRef.current || !progressBarRef.current) return;
 
     const ctx = gsap.context(() => {
+      const isXlScreen = window.matchMedia("(min-width: 1280px)").matches;
+
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: "center center",
+          start: isXlScreen ? "center 42%" : "center center",
           end: `+=${(processSteps.length - 1) * 700}`,
           pin: true,
           scrub: 1,
@@ -102,9 +104,9 @@ export const StepProcessSection = () => {
           tl.to(
             currentStep,
             {
-              y: -100,
+              y: -36,
               opacity: 0,
-              scale: 0.9,
+              scale: 0.82,
               duration: 1,
               ease: "power2.inOut",
             },
@@ -129,9 +131,9 @@ export const StepProcessSection = () => {
             tl.to(
               currentImage,
               {
-                y: -100,
+                y: -36,
                 opacity: 0,
-                scale: 0.9,
+                scale: 0.82,
                 duration: 1,
                 ease: "power2.inOut",
               },

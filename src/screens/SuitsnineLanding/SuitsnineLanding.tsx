@@ -26,12 +26,29 @@ export const SuitsnineLanding = (): JSX.Element => {
       <SuccessSection />
        <WhyPaymentSection />
       <AboutUsSection />
-      <AssessmentSection />
+      {/* <AssessmentSection /> */}
       <RecoveryPartnerSection />
       <StepProcessSection />
       {/* <TrustedSection /> */}
       <TestimonialsSection />
       <FooterSection />
+      <div
+        className="fixed bottom-6 right-8 z-50 animate-whatsappGlow rounded-full cursor-pointer"
+        data-aos="zoom-in"
+        data-aos-delay="1000"
+      >
+        <a
+          href="https://api.whatsapp.com/send?phone=447848102776"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <img
+            src="/whatsapp.png"
+            alt="whatsapp"
+            className="h-[70px] w-[70px]"
+          />
+        </a>
+      </div>
     </div>
   );
 };

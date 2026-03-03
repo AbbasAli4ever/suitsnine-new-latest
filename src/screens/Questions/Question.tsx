@@ -411,8 +411,9 @@ const [displayQuestionNumber, setDisplayQuestionNumber] = useState("01");
               {/* Back Button */}
               {onBack && (
                 <button
+                  type="button"
                   onClick={onBack}
-                  className="flex items-center gap-2 px-4 py-2 rounded-full bg-white hover:bg-gray-100 border border-gray-300 transition-all duration-300 hover:shadow-md active:scale-95"
+                  className="relative z-20 flex shrink-0 items-center gap-2 px-4 py-2 rounded-full bg-white hover:bg-gray-100 border border-gray-300 transition-all duration-300 hover:shadow-md active:scale-95 cursor-pointer pointer-events-auto"
                   aria-label="Go back"
                 >
                   <svg
@@ -421,7 +422,7 @@ const [displayQuestionNumber, setDisplayQuestionNumber] = useState("01");
                     viewBox="0 0 24 24"
                     fill="none"
                     xmlns="http://www.w3.org/2000/svg"
-                    className="rotate-180"
+                    className="pointer-events-none rotate-180"
                   >
                     <path
                       d="M9 18l6-6-6-6"
@@ -431,7 +432,7 @@ const [displayQuestionNumber, setDisplayQuestionNumber] = useState("01");
                       strokeLinejoin="round"
                     />
                   </svg>
-                  <span className="text-sm sm:text-base font-medium">Back</span>
+                  <span className="pointer-events-none text-sm sm:text-base font-medium">Back</span>
                 </button>
               )}
             </div>

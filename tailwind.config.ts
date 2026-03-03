@@ -84,10 +84,24 @@ const config: Config = {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
         },
+        whatsappGlow: {
+          "0%": {
+            boxShadow: "0 0 0 0 rgba(37,211,102,0.7)",
+          },
+          "70%": {
+            boxShadow: "0 0 0 15px rgba(37,211,102,0)",
+          },
+          "100%": {
+            boxShadow: "0 0 0 15px rgba(37,211,102,0)",
+          },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        whatsappGlow: "whatsappGlow 2s ease-out infinite",
+        "float-slow": "floatSlow 3s ease-in-out infinite",
+        "float-slow-reverse": "floatSlowReverse 3s ease-in-out infinite",
       },
     },
   },

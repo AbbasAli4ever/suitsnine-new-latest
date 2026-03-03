@@ -25,7 +25,7 @@ const reasonCards: ReasonCardData[] = [ // Apply the type here
       "Platforms may freeze funds while verifying identity, reviewing risk, or investigating flagged activity.",
     iconWidth: "w-[61px]",
     iconHeight: "h-[75px]",
-    animation: "fade-down-right",
+    animation: "fade-up-right",
     circleColor: "#FFFFFF",
   },
   {
@@ -36,7 +36,7 @@ const reasonCards: ReasonCardData[] = [ // Apply the type here
       "Refund claims or disputes push processors to hold your payments while they assess risk and potential fraud.",
     iconWidth: "w-28",
     iconHeight: "h-[75px]",
-    animation: "fade-down",
+    animation: "fade-up",
     circleColor: "#f5aebc",
   },
   {
@@ -47,7 +47,7 @@ const reasonCards: ReasonCardData[] = [ // Apply the type here
       "Sudden spikes can activate automated risk protocols, causing temporary holds.",
     iconWidth: "w-[68px]",
     iconHeight: "h-[75px]",
-    animation: "fade-down-left",
+    animation: "fade-up-left",
     circleColor: "#b6d7fa",
   },
   {

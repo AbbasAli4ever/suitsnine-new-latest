@@ -144,7 +144,7 @@ const successRate = 90;
 
       {/* Tag */}
       <div className="flex justify-center relative z-10">
-        <span className="px-16 py-1.5 rounded-full bg-[#E7EAFE] text-[#00153D] text-sm font-medium">
+        <span className="px-4 sm:px-16 py-1.5 rounded-full bg-[#E7EAFE] text-[#00153D] text-sm font-medium">
           Strategic Recovery For Held Payments
         </span>
       </div>
