@@ -147,7 +147,7 @@ export  const PlatformsSection = () => {
             return (
               <div
                 key={index}
-                className={`p-16 flex items-center justify-center ${backgroundColor} border border-[#eeeffc] transition-colors duration-500 ease-in-out`}
+                className={`p-8 xl:p-16 flex items-center justify-center ${backgroundColor} border border-[#eeeffc] transition-colors duration-500 ease-in-out`}
 
               >
                 <Image

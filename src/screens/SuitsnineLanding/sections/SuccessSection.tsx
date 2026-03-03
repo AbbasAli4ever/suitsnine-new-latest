@@ -31,7 +31,7 @@ export const SuccessSection = () => {
   return (
     <section
       id="results"
-      className="flex flex-col w-full max-w-[1440px] px-2 sm:px-0 py-10 sm:py-40 justify-center mx-auto items-center relative scroll-mt-28 xl:scroll-mt-36"
+      className="flex flex-col w-full max-w-[1440px] px-2 lg:px-4 xl:px-0 py-10 sm:py-40 justify-center mx-auto items-center relative scroll-mt-28 xl:scroll-mt-36"
     >
       {/* Heading */}
       <TextFade direction="up">
@@ -57,7 +57,7 @@ export const SuccessSection = () => {
             <img
               src="/screen1.png"
               alt="Shopify Payment 1"
-              className="rounded-lg ml-auto scale-75 sm:scale-100 w-[390px] h-[500px] flex absolute top-4 sm:top-32 -right-10 sm:-right-5 -rotate-12 transition-all duration-500 ease-in-out group-hover:top-0"
+              className="rounded-lg ml-auto scale-75 md:scale-[80%] lg:scale-100 w-[390px] h-[500px] flex absolute top-4 sm:top-32 -right-10 md:-right-16 lg:-right-10 sm:-right-5 -rotate-12 transition-all duration-500 ease-in-out group-hover:top-0"
             />
           </div>
 
@@ -78,7 +78,7 @@ export const SuccessSection = () => {
             <img
               src="/screen2.png"
               alt="Shopify Payment 1"
-              className="rounded-lg ml-auto scale-75 sm:scale-100 w-[390px] h-[500px] flex absolute top-4 sm:top-32 -right-10 sm:-right-5 -rotate-12 transition-all duration-500 ease-in-out group-hover:top-0"
+              className="rounded-lg ml-auto scale-75 md:scale-[80%] lg:scale-100 w-[390px] h-[500px] flex absolute top-4 sm:top-32 -right-10 md:-right-16 lg:-right-10 sm:-right-5 -rotate-12 transition-all duration-500 ease-in-out group-hover:top-0"
             />
           </div>
 
@@ -99,7 +99,7 @@ export const SuccessSection = () => {
             <img
               src="/screen2.png"
               alt="Shopify Payment 1"
-              className="rounded-lg ml-auto scale-75 sm:scale-100 w-[390px] h-[500px] flex absolute top-4 sm:top-32 -right-10 sm:-right-5 -rotate-12 transition-all duration-500 ease-in-out group-hover:top-0"
+              className="rounded-lg ml-auto scale-75 md:scale-[80%] lg:scale-100 w-[390px] h-[500px] flex absolute top-4 sm:top-32 -right-10 md:-right-16 lg:-right-10 sm:-right-5 -rotate-12 transition-all duration-500 ease-in-out group-hover:top-0"
             />
           </div>
 
@@ -120,7 +120,7 @@ export const SuccessSection = () => {
             <img
               src="/screen3.png"
               alt="Shopify Payment 1"
-              className="rrounded-lg ml-auto scale-75 sm:scale-100 w-[390px] h-[500px] flex absolute top-2 sm:top-32 -right-10 sm:-right-5 -rotate-12 transition-all duration-500 ease-in-out group-hover:top-0"
+              className="rounded-lg ml-auto scale-75 md:scale-[80%] lg:scale-100 w-[390px] h-[500px] flex absolute top-2 sm:top-32 -right-10 md:-right-16 lg:-right-10 sm:-right-5 -rotate-12 transition-all duration-500 ease-in-out group-hover:top-0"
             />
           </div>
 

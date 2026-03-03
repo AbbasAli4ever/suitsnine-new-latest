@@ -119,7 +119,7 @@ const successRate = 90;
 
   return (
     <>
-        <section className="w-full max-w-[1440px] mx-auto pb-4 pt-8 sm:pt-12 sm:pb-[60px] py-8 px-4 md:px-10 lg:px-20 relative overflow-hidden">
+        <section className="w-full max-w-[1440px] mx-auto pb-4 pt-8 sm:pt-12 sm:pb-[60px] py-8 px-4 md:px-0 lg:px-5 xl:px-20 relative overflow-hidden">
       {/* Background dots image */}
       <Image
         src="/dots-bg.png"
@@ -134,12 +134,12 @@ const successRate = 90;
       <img
         src="/wise-badge.png"
         alt="wise-badge"
-        className="hidden md:block absolute left-[160px] top-[320px] w-28 rotate-[0deg] z-10"
+        className="hidden md:block absolute left-[60px] xl:left-[160px] top-[280px] xl:top-[320px] w-28 rotate-[0deg] z-10"
       />
       <img
         src="/stripe-badge.png"
         alt="stripe-badge"
-        className="hidden md:block absolute right-32 top-20 w-20 z-10"
+        className="hidden md:block absolute right-16 lg:right-32 top-20 w-20 z-10"
       />
 
       {/* Tag */}
@@ -174,8 +174,8 @@ const successRate = 90;
       </p>
 
       {/* Stats + Button */}
-      <div className="flex flex-col md:flex-row justify-center items-center  mr-0 sm:mr-12 gap-2 sm:gap-6 mt-6 sm:mt-8 relative z-10">
-        <div className="hidden sm:flex text-center items-center gap-2">
+      <div className="flex flex-col lg:flex-row justify-center items-center  mr-0 xl:mr-12 gap-2 sm:gap-6 mt-6 sm:mt-8 relative z-10">
+        <div className="hidden lg:flex text-center items-center gap-2">
           {/* Three overlapping avatars */}
           <div className="flex items-center -space-x-3">
             <Image
@@ -208,7 +208,7 @@ const successRate = 90;
           </div>
         </div>
 
-       
+       <div className="flex flex-col md:flex-row justify-center items-center gap-2 sm:gap-6">
           <button
            onClick={handleButtonClick}
           className="relative p-[2px] rounded-[99px] bg-[linear-gradient(90deg,#1F2C8F,#EE952D)] hover:opacity-90 transition-opacity cursor-pointer">
@@ -235,11 +235,12 @@ const successRate = 90;
             Begin Recovery
           </Button>
         </Link>
+        </div>
 
         
 
         <div className="flex flex-row gap-8">
-          <div className="sm:hidden flex flex-col-reverse sm:flex-row text-center items-center gap-1 sm:gap-2">
+          <div className="lg:hidden flex flex-col-reverse sm:flex-row text-center items-center gap-1 sm:gap-2">
             {/* Three overlapping avatars */}
             <div className="flex items-center -space-x-3">
               <Image
@@ -291,7 +292,7 @@ const successRate = 90;
 
       {/* Bottom frames */}
       <div className="flex justify-center items-start h-[300px] md:h-[400px] mt-0 sm:mt-[50px] ml-0 xl:ml-5 relative w-full z-10 overflow-visible sm:overflow-hidden">
-        <div ref={frame1Ref} className="flex absolute top-3 md:top-7 -left-[235px] sm:left-[150px]">
+        <div ref={frame1Ref} className="flex absolute top-3 md:top-7 -left-[235px] md:-left-[100px] lg:left-[30px] xl:left-[150px]">
           <Image
             src="/Hero1.png"
             alt="frame2"
@@ -311,7 +312,7 @@ const successRate = 90;
           />
         </div>
 
-        <div ref={frame3Ref} className="flex absolute top-3 md:top-7 -right-[235px] sm:right-[150px]">
+        <div ref={frame3Ref} className="flex absolute top-3 md:top-7 -right-[235px] md:-right-[100px] lg:right-[30px] xl:right-[150px]">
           <Image
             src="/Hero3.png"
             alt="frame2"

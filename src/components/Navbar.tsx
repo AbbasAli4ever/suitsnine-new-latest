@@ -24,7 +24,7 @@ export const Navbar = (): JSX.Element => {
   return (
     <>
       {/* Desktop Navbar (xl and above) */}
-      <nav className="hidden xl:flex fixed top-6 px-4 justify-between items-center left-1/2 -translate-x-1/2 z-50 w-[1148px] max-w-[calc(100%-2rem)] h-[66px] bg-[#ffffffb2] rounded-[5555px] overflow-hidden border-b [border-bottom-style:solid] border-[#0000000d] backdrop-blur-[2.0px] backdrop-brightness-[110%] [-webkit-backdrop-filter:blur(2.0px)_brightness(110%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.40),inset_1px_0_0_rgba(255,255,255,0.32),inset_0_-1px_1px_rgba(0,0,0,0.13),inset_-1px_0_1px_rgba(0,0,0,0.11)]">
+      <nav className="hidden lg:flex fixed top-6 px-4 justify-between items-center left-1/2 -translate-x-1/2 z-50 w-[1148px] max-w-[calc(100%-2rem)] h-[66px] bg-[#ffffffb2] rounded-[5555px] overflow-hidden border-b [border-bottom-style:solid] border-[#0000000d] backdrop-blur-[2.0px] backdrop-brightness-[110%] [-webkit-backdrop-filter:blur(2.0px)_brightness(110%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.40),inset_1px_0_0_rgba(255,255,255,0.32),inset_0_-1px_1px_rgba(0,0,0,0.13),inset_-1px_0_1px_rgba(0,0,0,0.11)]">
         {/* Logo */}
         <Link href="/" className="inline-flex items-center">
           <img
@@ -64,7 +64,7 @@ export const Navbar = (): JSX.Element => {
       </nav>
 
       {/* Mobile Navbar (below xl) */}
-      <nav className="xl:hidden fixed top-6 flex pl-2 pr-3 justify-between items-center left-1/2 bg-[#ffffffb2] rounded-full -translate-x-1/2 z-50 w-full max-w-[calc(100%-2rem)] h-[66px] overflow-visible backdrop-blur-[2.0px] backdrop-brightness-[110%] [-webkit-backdrop-filter:blur(2.0px)_brightness(110%)] border-b [border-bottom-style:solid] border-[#0000000d] shadow-[inset_0_1px_0_rgba(255,255,255,0.40),inset_1px_0_0_rgba(255,255,255,0.32),inset_0_-1px_1px_rgba(0,0,0,0.13),inset_-1px_0_1px_rgba(0,0,0,0.11)]">
+      <nav className="lg:hidden fixed top-6 flex pl-2 pr-3 justify-between items-center left-1/2 bg-[#ffffffb2] rounded-full -translate-x-1/2 z-50 w-full max-w-[calc(100%-2rem)] h-[66px] overflow-visible backdrop-blur-[2.0px] backdrop-brightness-[110%] [-webkit-backdrop-filter:blur(2.0px)_brightness(110%)] border-b [border-bottom-style:solid] border-[#0000000d] shadow-[inset_0_1px_0_rgba(255,255,255,0.40),inset_1px_0_0_rgba(255,255,255,0.32),inset_0_-1px_1px_rgba(0,0,0,0.13),inset_-1px_0_1px_rgba(0,0,0,0.11)]">
         {/* Hamburger Icon */}
         <div className="flex gap-1">
 
@@ -99,12 +99,12 @@ export const Navbar = (): JSX.Element => {
         <>
           {/* Backdrop */}
           <div
-            className="xl:hidden fixed inset-0 bg-black/20 z-40 backdrop-blur-sm"
+            className="lg:hidden fixed inset-0 bg-black/20 z-40 backdrop-blur-sm"
             onClick={closeMenu}
           />
 
           {/* Menu */}
-          <div className="xl:hidden fixed top-[90px] left-1/2 -translate-x-1/2 z-50 w-full max-w-[calc(100%-2rem)] bg-white rounded-[24px] shadow-lg overflow-hidden">
+          <div className="lg:hidden fixed top-[90px] left-1/2 -translate-x-1/2 z-50 w-full max-w-[calc(100%-2rem)] bg-white rounded-[24px] shadow-lg overflow-hidden">
             <div className="flex flex-col py-2">
               {navigationItems.map((item, index) => (
                 <Link

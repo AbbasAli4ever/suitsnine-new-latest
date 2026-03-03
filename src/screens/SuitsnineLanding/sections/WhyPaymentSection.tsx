@@ -155,7 +155,14 @@ export const WhyPaymentSection = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-5">
             {/* The types for card and index are now inferred from reasonCards: ReasonCardData[] */}
             {reasonCards.slice(0, 3).map((card: ReasonCardData, index: number) => (
-                <ReasonCard card={card} index={index} key={index} animation={card.animation} circleColor={card.circleColor}/>
+                <ReasonCard
+                  card={card}
+                  index={index}
+                  key={index}
+                  animation={card.animation}
+                  circleColor={card.circleColor}
+                  spanClass={index === 2 ? "md:col-span-2 lg:col-span-1" : ""}
+                />
             ))}
         </div>
 
