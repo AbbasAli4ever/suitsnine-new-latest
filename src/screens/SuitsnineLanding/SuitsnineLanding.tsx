@@ -15,13 +15,18 @@ import { StepProcessSection } from "./sections/StepProcessSection";
 import { HeroSection } from "./sections/HeroSection";
 import { PlatformsSection } from "./sections/PlatformsSection";
 import { TrustedSection } from "./sections/TrustedSection";
-
+import {FundsRecover} from "./sections/FundsRecover";
+import FrozenFunds from "./sections/FrozenFunds";
+import HandlingMoneyStranger from "./sections/HandlingMoneyStranger";
+import MoneyBack from "./sections/MoneyBack";
 const scrollingNumbers = ["1", "2", "3", "4", "56", "7", "8", "9"];
 
 export const SuitsnineLanding = (): JSX.Element => {
   return (
     <div className="bg-[#f0f3ff] overflow-hidden w-full justify-center mx-auto relative pt-20">
        <HeroSection />
+       <FundsRecover/>
+       <FrozenFunds/>
       <PlatformsSection />
       <SuccessSection />
        <WhyPaymentSection />
@@ -29,6 +34,8 @@ export const SuitsnineLanding = (): JSX.Element => {
       {/* <AssessmentSection /> */}
       <RecoveryPartnerSection />
       <StepProcessSection />
+      <HandlingMoneyStranger/>
+      <MoneyBack/>
       {/* <TrustedSection /> */}
       <TestimonialsSection />
       <FooterSection />
