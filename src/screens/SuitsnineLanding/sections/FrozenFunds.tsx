@@ -1,5 +1,7 @@
 "use client";
+import { Button } from "@/components/ui/button";
 import Image from "next/image";
+import Link from "next/link";
 import React, { useState } from "react";
 
 const FrozenFunds = () => {
@@ -49,7 +51,6 @@ const FrozenFunds = () => {
                     src="/frozen-funds-video.mp4" // replace with your video file
                     controls
                     autoPlay
-                  
                     className="w-full rounded-lg"
                   />
                 </div>
@@ -71,59 +72,34 @@ const FrozenFunds = () => {
 
                 {/* Button */}
                 <div className="mt-4 lg:mt-0">
-                  <button className="bg-[#EE952D] hover:bg-[#d67f1f] text-white text-[12px] px-6 py-3 rounded-full font-medium flex items-center gap-2">
+                  <Link
+                    href="#"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Button
+                      variant="orange"
+                      size="md"
+                      icon="/buttonarrow.png"
+                      iconAlt="arrow"
+                      iconWidth={17}
+                      iconHeight={17}
+                    >
+                      Check My case
+                    </Button>
+                  </Link>
+                  {/* <Button
+                    variant="orange"
+                    icon="/buttonarrow.png"
+                    iconAlt="arrow"
+                    iconWidth={18}
+                    iconHeight={18}
+                    className="border border-white"
+                    data-aos="fade-up"
+                    data-aos-duration="1500"
+                  >
                     Check My Case
-                    <span>
-                      <svg
-                        width="18"
-                        height="18"
-                        viewBox="0 0 18 18"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <rect
-                          x="0.357143"
-                          y="0.357143"
-                          width="16.4286"
-                          height="16.4286"
-                          rx="8.21429"
-                          fill="#EE952D"
-                        />
-                        <rect
-                          x="0.357143"
-                          y="0.357143"
-                          width="16.4286"
-                          height="16.4286"
-                          rx="8.21429"
-                          stroke="white"
-                          stroke-width="0.714286"
-                        />
-                        <mask
-                          id="mask0_1215_529"
-                          style={{ maskType: "alpha" }}
-                          maskUnits="userSpaceOnUse"
-                          x="2"
-                          y="2"
-                          width="13"
-                          height="13"
-                        >
-                          <rect
-                            x="2.85938"
-                            y="2.85712"
-                            width="11.4286"
-                            height="11.4286"
-                            fill="#D9D9D9"
-                          />
-                        </mask>
-                        <g mask="url(#mask0_1215_529)">
-                          <path
-                            d="M10.856 6.89281L6.0465 11.7023C5.9592 11.7896 5.86 11.8313 5.74888 11.8273C5.63777 11.8234 5.53857 11.7777 5.45126 11.6904C5.36396 11.6031 5.32031 11.5019 5.32031 11.3869C5.32031 11.2718 5.36396 11.1706 5.45126 11.0833L10.2489 6.28567H7.85496C7.73384 6.28567 7.6323 6.24484 7.55031 6.16317C7.46841 6.0815 7.42746 5.98031 7.42746 5.8596C7.42746 5.73889 7.46849 5.63686 7.55055 5.55353C7.63261 5.47019 7.73432 5.42853 7.85567 5.42853H11.2811C11.4025 5.42853 11.5048 5.46956 11.5882 5.55162C11.6715 5.63369 11.7132 5.73539 11.7132 5.85674V9.28222C11.7132 9.40357 11.6723 9.50591 11.5907 9.58924C11.509 9.67258 11.4078 9.71424 11.2871 9.71424C11.1664 9.71424 11.0644 9.67329 10.981 9.59138C10.8977 9.5094 10.856 9.40785 10.856 9.28674V6.89281Z"
-                            fill="white"
-                          />
-                        </g>
-                      </svg>
-                    </span>
-                  </button>
+                  </Button> */}
                 </div>
               </div>
             </div>

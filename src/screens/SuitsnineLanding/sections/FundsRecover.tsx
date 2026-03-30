@@ -35,8 +35,8 @@ export const FundsRecover = () => {
     },
     {
       id:4,
-      src:"/square-698.png",
-      width:93,
+      src:"/square.png",
+      width:98,
       height:28
     }
   ]

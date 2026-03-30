@@ -19,6 +19,10 @@ import {FundsRecover} from "./sections/FundsRecover";
 import FrozenFunds from "./sections/FrozenFunds";
 import HandlingMoneyStranger from "./sections/HandlingMoneyStranger";
 import MoneyBack from "./sections/MoneyBack";
+import ReviewSection from "./sections/ReviewSection";
+import RecoveredProof from "./sections/RecoveredProof";
+import CircularSlider from "./sections/CircularSlider";
+import TestimonialFrozenMoney from "./sections/TestimonialFrozenMoney";
 const scrollingNumbers = ["1", "2", "3", "4", "56", "7", "8", "9"];
 
 export const SuitsnineLanding = (): JSX.Element => {
@@ -27,17 +31,23 @@ export const SuitsnineLanding = (): JSX.Element => {
        <HeroSection />
        <FundsRecover/>
        <FrozenFunds/>
-      <PlatformsSection />
-      <SuccessSection />
-       <WhyPaymentSection />
-      <AboutUsSection />
+     {/* <ProcessSection/> */}
+      <RecoveredProof/>
+      <CircularSlider/>
+      {/* <PlatformsSection /> */}
+      {/* <SuccessSection /> */}
+     
+       {/* <WhyPaymentSection />  */}
+      {/* <AboutUsSection /> */}
       {/* <AssessmentSection /> */}
-      <RecoveryPartnerSection />
-      <StepProcessSection />
+      {/* <RecoveryPartnerSection /> */}
+      {/* <StepProcessSection /> */}
       <HandlingMoneyStranger/>
       <MoneyBack/>
+        <ReviewSection/>
       {/* <TrustedSection /> */}
       <TestimonialsSection />
+      <TestimonialFrozenMoney/>
       <FooterSection />
       <div
         className="fixed bottom-6 right-8 z-50 animate-whatsappGlow rounded-full cursor-pointer"

@@ -61,7 +61,7 @@ const HandlingMoneyStranger = () => {
               Strangers.
             </span>
           </h2>
-          <p className="max-w-[609px] [font-family:'Inter',Helvetica] mx-auto md:text-[18px] text-[15px] text-[#364153] leading-[140%] mt-4">
+          <p className="max-w-[609px] font-inter mx-auto md:text-[18px] text-[15px] text-[#364153] leading-[140%] mt-4">
             Here's exactly who we are, what we've done, and why 1,000+
             businesses trusted us with their most critical problem.
           </p>
@@ -78,10 +78,10 @@ const HandlingMoneyStranger = () => {
                 <img src={card.image} alt={card.head} className="w-8 h-8" />
               </div>
 
-              <h3 className=" font-bold text-[18.02px] max-w-[293px] leading-[25.23px] [font-family:'Inter',Helvetica] tracking-[0px]">
+              <h3 className=" font-bold font-inter text-[18.02px] max-w-[293px] leading-[25.23px] tracking-[0px]">
                 {card.head}
               </h3>
-              <p className="mb-3 text-body text-[14px] mt-[12px] [font-family:'Inter',Helvetica] text-[#45556C]">
+              <p className="mb-3 text-body text-[14px] mt-[12px] font-inter text-[#45556C]">
                 {card.text}
               </p>
 
@@ -127,7 +127,7 @@ const HandlingMoneyStranger = () => {
                           </defs>
                         </svg>
                       </span>
-                      <p className="text-[#00021D] text-[12px] [font-family:'Inter',Helvetica]">
+                      <p className="text-[#00021D] text-[12px] font-inter">
                         {item}
                       </p>
                     </li>
@@ -158,20 +158,20 @@ const HandlingMoneyStranger = () => {
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
                 >
-                  <g clip-path="url(#clip0_1102_4322)">
+                  <g clipPath="url(#clip0_1102_4322)">
                     <path
                       d="M10.048 4.60944C10.2585 5.64256 10.1085 6.71662 9.62295 7.65252C9.13741 8.58841 8.34569 9.32956 7.37983 9.75238C6.41397 10.1752 5.33235 10.2541 4.31535 9.97596C3.29835 9.69782 2.40744 9.07943 1.79119 8.22392C1.17494 7.36841 0.870608 6.3275 0.928938 5.27476C0.987267 4.22203 1.40473 3.22111 2.11172 2.43892C2.81871 1.65673 3.77248 1.14055 4.81399 0.97646C5.85549 0.812373 6.92177 1.0103 7.83501 1.53722"
                       stroke="#1447E6"
-                      stroke-width="0.921895"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
+                      strokeWidth="0.921895"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
                     />
                     <path
                       d="M4.14844 5.07038L5.53128 6.45323L10.1408 1.84375"
                       stroke="#1447E6"
-                      stroke-width="0.921895"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
+                      strokeWidth="0.921895"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
                     />
                   </g>
                   <defs>
