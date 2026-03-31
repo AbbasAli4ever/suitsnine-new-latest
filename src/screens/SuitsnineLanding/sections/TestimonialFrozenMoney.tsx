@@ -1,16 +1,16 @@
-import React from 'react'
+import React from "react";
 import { Button } from "../../../components/ui/button";
 import { Card, CardContent } from "../../../components/ui/card";
 import { TextFade } from "@/components/animation/TextFade";
 import Link from "next/link";
 const TestimonialFrozenMoney = () => {
   return (
-    <section className='w-full bg-white'>
-          <div className="flex w-full justify-center px-4 relative py-14 sm:py-0">
+    <section className="w-full bg-white">
+      <div className="flex w-full justify-center z-10 px-4 relative py-14 sm:py-0">
         <Card
           data-aos="fade-up"
           data-aos-duration="1500"
-          className="w-full max-w-[1000px] rounded-[15px] relative sm:absolute bottom-auto sm:-bottom-[300px] z-auto sm:z-50 shadow-[0px_19px_41px_#66c4db1a,0px_75px_75px_#66c4db17,0px_169px_101px_#66c4db0d,0px_301px_120px_#66c4db03,0px_470px_131px_transparent] bg-[linear-gradient(90deg,rgba(31,44,143,1)_0%,rgba(9,13,41,1)_100%)] border-0"
+          className="w-full max-w-[1000px] rounded-[15px] z-auto sm:z-50 bg-[linear-gradient(90deg,rgba(31,44,143,1)_0%,rgba(9,13,41,1)_100%)] border-0"
         >
           <CardContent className="flex flex-col items-center gap-6 sm:gap-7 md:gap-8 lg:gap-9 xl:gap-9 px-6 sm:px-10 md:px-16 lg:px-24 xl:px-[70px] py-8 sm:py-10 md:py-12 lg:py-14 xl:py-[50px]">
             <TextFade direction="up">
@@ -34,7 +34,7 @@ const TestimonialFrozenMoney = () => {
                   Your Money is Frozen <br /> Right Now.
                 </h2>
 
-                <p className="[font-family:'Inter',Helvetica] max-w-[638px] font-normal text-[#ffffff] text-sm sm:text-base md:text-[16.5px] text-center tracking-[0] leading-6 sm:leading-7 md:leading-[27px]">
+                <p className="font-inter max-w-[638px] font-normal text-[#ffffff] text-sm sm:text-base md:text-[16.5px] text-center tracking-[0] leading-6 sm:leading-7 md:leading-[27px]">
                   One click tells you exactly where you stand — what happened,
                   what can be done, and how fast we can move. No commitment. No
                   upfront fee. Just a clear, honest answer in 30 seconds.
@@ -103,7 +103,7 @@ const TestimonialFrozenMoney = () => {
         </Card>
       </div>
     </section>
-  )
-}
+  );
+};
 
-export default TestimonialFrozenMoney
+export default TestimonialFrozenMoney;

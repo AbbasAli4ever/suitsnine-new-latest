@@ -34,7 +34,7 @@ const socialLinks = [
 export const FooterSection = () => {
   return (
     <footer className="relative w-full bg-transparent mx-auto z-0">
-      <div className="relative w-full bg-[#ffffff] pt-12 sm:pt-20 md:pt-[217px] xl:pt-[217px] pb-0">
+      <div className="relative w-full bg-[#ffffff] pt-[50px] sm:pt-[50px] md:pt-[50px] xl:pt-[50px] pb-0">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-12 lg:px-20 xl:px-[50px]">
           <div className="flex flex-col gap-8 sm:gap-10 md:gap-12 xl:gap-[45px]">
             <div className="flex flex-col xl:flex-row items-start gap-8 sm:gap-10 md:gap-16 lg:gap-20 xl:gap-24">
@@ -54,13 +54,13 @@ export const FooterSection = () => {
                   {/* Useful Links */}
                   <nav className="w-full sm:w-[149px]" data-aos="fade-up" data-aos-duration="1200">
                     <TextFade direction="up">
-                      <h3 className="[font-family:'Inter',Helvetica] font-bold text-headings text-2xl sm:text-2xl tracking-[0] leading-[27px] mb-4 sm:mb-6 md:mb-[31px]">
+                      <h3 className="font-inter text-[#00021D] font-bold text-headings text-2xl sm:text-2xl tracking-[0] leading-[27px] mb-4 sm:mb-6 md:mb-[31px]">
                         Useful Links
                       </h3>
                       <ul className="[font-family:'Inter',Helvetica] font-normal text-headings text-md sm:text-base tracking-[0.40px] leading-8 sm:leading-10 md:leading-[46.5px]">
                         {usefulLinks.map((link, index) => (
                           <li key={index}>
-                            <Link href={link.url} className="hover:underline">
+                            <Link href={link.url} className="hover:underline font-inter text-[#00021D] ">
                               {link.name}
                             </Link>
                           </li>
@@ -72,10 +72,10 @@ export const FooterSection = () => {
                   {/* Help Links */}
                   <nav className="w-full sm:w-[149px]" data-aos="fade-up" data-aos-duration="1500">
                     <TextFade direction="up">
-                      <h3 className="[font-family:'Inter',Helvetica] font-bold text-headings text-2xl sm:text-2xl tracking-[0] leading-[27px] mb-4 sm:mb-6 md:mb-[31px]">
+                      <h3 className=" font-inter text-[#00021D] font-bold text-headings text-2xl sm:text-2xl tracking-[0] leading-[27px] mb-4 sm:mb-6 md:mb-[31px]">
                         Help
                       </h3>
-                      <ul className="[font-family:'Inter',Helvetica] font-normal text-headings text-md sm:text-base tracking-[0.40px] leading-8 sm:leading-10 md:leading-[46.5px]">
+                      <ul className=" font-normal text-headings text-md sm:text-base tracking-[0.40px] leading-8 sm:leading-10 md:leading-[46.5px]">
                         {helpLinks.map((link, index) => (
                           <li key={index}>
                             {link.external ? (
@@ -83,12 +83,12 @@ export const FooterSection = () => {
                                 href={link.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="hover:underline"
+                                className="hover:underline font-inter text-[#00021D]"
                               >
                                 {link.name}
                               </a>
                             ) : (
-                              <Link href={link.url} className="hover:underline">
+                              <Link href={link.url} className="hover:underline font-inter text-[#00021D]">
                                 {link.name}
                               </Link>
                             )}
@@ -101,17 +101,17 @@ export const FooterSection = () => {
                   {/* Social Links */}
                   <nav className="w-full sm:w-[83px]" data-aos="fade-up" data-aos-duration="1800">
                     <TextFade direction="up">
-                      <h3 className="[font-family:'Inter',Helvetica] font-bold text-headings text-xl sm:text-2xl tracking-[0] leading-[27px] mb-4 sm:mb-6 md:mb-[31px]">
+                      <h3 className="font-inter text-[#00021D] font-bold text-headings text-xl sm:text-2xl tracking-[0] leading-[27px] mb-4 sm:mb-6 md:mb-[31px]">
                         Social
                       </h3>
-                      <ul className="[font-family:'Inter',Helvetica] font-normal text-headings text-md sm:text-base tracking-[0.40px] leading-8 sm:leading-10 md:leading-[46.5px]">
+                      <ul className="font-inter font-normal text-headings text-md sm:text-base tracking-[0.40px] leading-8 sm:leading-10 md:leading-[46.5px]">
                         {socialLinks.map((link, index) => (
                           <li key={index}>
                             <a
                               href={link.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="hover:underline"
+                              className="hover:underline font-inter text-[#00021D]"
                             >
                               {link.name}
                             </a>
@@ -123,14 +123,14 @@ export const FooterSection = () => {
 
          <div className="w-full sm:w-[280px]" data-aos="fade-up" data-aos-duration="2000">
                     <TextFade direction="up">
-                      <h3 className="[font-family:'Inter',Helvetica] font-bold text-headings text-xl sm:text-2xl tracking-[0] leading-[27px] mb-4 sm:mb-6 md:mb-[31px]">
+                      <h3 className="font-inter font-bold text-[#00021D] text-headings text-xl sm:text-2xl tracking-[0] leading-[27px] mb-4 sm:mb-6 md:mb-[31px]">
                         Offices
                       </h3>
-                      <div className="[font-family:'Inter',Helvetica] font-normal text-headings text-sm sm:text-base tracking-[0.40px] leading-6 sm:leading-7">
+                      <div className="font-inter font-normal text-headings text-sm sm:text-base tracking-[0.40px] leading-6 sm:leading-7">
                         {offices.map((office, index) => (
                           <div key={index} className="mb-4">
-                            <p className="font-semibold">{office.name}</p>
-                            <p className="text-gray-600">{office.address}</p>
+                            <p className="font-semibold text-[#00021D]">{office.name}</p>
+                            <p className=" text-[#00021D]">{office.address}</p>
                           </div>
                         ))}
                       </div>
@@ -144,7 +144,7 @@ export const FooterSection = () => {
             <div className="relative">
               <Separator className="" />
               <TextFade direction="up" className="py-6">
-                <p className="[font-family:'Inter',Helvetica] font-normal text-xs sm:text-sm md:text-[15px] leading-tight sm:leading-[15px] text-left">
+                <p className="font-inter font-normal text-xs sm:text-sm md:text-[15px] leading-tight sm:leading-[15px] text-left">
                   <span className="text-[#00021d] tracking-[0] leading-[22.5px]">
                     © 2026 Suitsnine All rights reserved
                   </span>

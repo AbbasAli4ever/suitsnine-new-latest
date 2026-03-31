@@ -52,13 +52,13 @@ const faqItems = [
 
 export const TestimonialsSection = () => {
   return (
-    <section className="flex flex-col w-full bg-white items-start relative   z-10 ">
+    <section className="flex flex-col w-full bg-white items-start relative z-10 ">
       <div
         className="relative w-full max-w-[1440px] mx-auto"
         data-aos="fade-up"
         data-aos-duration="700"
       >
-        <div className="flex justify-center py-0 sm:pb-[100px] sm:pt-[0px] px-4">
+        <div className="flex justify-center py-0 sm:pt-[0px] px-4">
           <div className="w-full max-w-[1290px] grid grid-cols-1 lg:grid-cols-2 gap-12 py-10 sm:pb-40 sm:pt-30">
             <div className="flex flex-col items-start gap-8 lg:gap-10">
               {/* Title with two-line styling */}
