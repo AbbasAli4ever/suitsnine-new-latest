@@ -42,7 +42,7 @@ export const Navbar = (): JSX.Element => {
               href={item.href}
               className="inline-flex items-start gap-1.5 px-4 py-0 relative flex-[0_0_auto] hover:opacity-70 transition-opacity"
             >
-              <div className="relative w-fit mt-[-1.00px] [font-family:'Inter',Helvetica] font-medium text-headings text-sm text-center tracking-[0] leading-[normal]">
+              <div className="relative w-fit mt-[-1.00px] text-[#00021D] font-inter font-medium text-headings text-sm text-center tracking-[0] leading-[normal]">
                 {item.label}
               </div>
             </Link>

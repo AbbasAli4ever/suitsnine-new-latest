@@ -57,8 +57,8 @@ const ReviewSection = () => {
   const loopRow2 = [...reviewsRow2, ...reviewsRow2];
 
   return (
-    <section className="md:py-20 py-10 bg-white overflow-hidden">
-      <div className="max-w-6xl mx-auto px-6 text-center">
+    <section className="md:py-20 py-10 bg-white overflow-hidden" >
+      <div className="max-w-6xl mx-auto px-6 text-center" data-aos="fade-up" aos-duration="700">
         <div className="mb-4">
             {" "}
             <span className="text-[#EF962C] md:text-[16px] text-[14px] font-semibold bg-[#fef5ea] px-4 py-1 border-2 border-solid border-[#EF962C] rounded-[20px]">

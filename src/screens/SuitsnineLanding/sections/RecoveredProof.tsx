@@ -2,6 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
+import Link from "next/link";
 import React from "react";
 
 const RecoveredProof = () => {
@@ -17,7 +18,7 @@ const RecoveredProof = () => {
           </div>
 
           <div className="text-center mt-5">
-            <h2 className="text-[35px] font-inter md:text-[54px] leading-[44px] font-bold text-[#00021D]">
+            <h2 className="text-[36px] font-inter md:text-[54px] leading-[44px] font-bold text-[#00021D]">
               $15M+ Recovered.
             </h2>
             <h2
@@ -35,33 +36,10 @@ const RecoveredProof = () => {
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-[48px] justify-items-center md:justify-items-stretch">
           {/* Card 1 */}
-          <div className="w-fit">
+          <div className="w-fit" data-aos="fade-up-right">
             {" "}
-            {/*<div className="bg-[#F5F9FF] rounded-2xl p-6 shadow-sm">
-              <div className="bg-white rounded-xl">
-                <p className="text-[7px]">
-                  In light of this, we recommend the following immediate reserve
-                  realignment:
-                </p>
-              </div>
-            </div>
-            <div className="flex items-center flex-wrap justify-between mt-6">
-              <div>
-                <h4 className="text-lg font-inter mb-2 font-bold text-[#00021D]">
-                  $75k Funding Hold Released
-                </h4>
-                <p className="text-[14px] font-normal text-[#EF962C]">
-                  Funds Returned Back
-                </p>
-              </div>
-
-              <img
-                src="/proof-paypal.png"
-                alt="PayPal"
-                className="max-w-full h-auto"
-              />
-            </div>*/}
-            <div className="bg-[#F5F9FF] w-fit rounded-2xl p-3 md:py-8 md:px-6 shadow-sm">
+            
+            <div  className="bg-[#F5F9FF] w-fit rounded-2xl p-3 md:py-8 md:px-6 shadow-sm" >
               <img
                 src="/proof-1.png"
                 
@@ -88,39 +66,9 @@ const RecoveredProof = () => {
           </div>
 
           {/* Card 2 */}
-          <div>
+          <div className="w-fit" data-aos="fade-up-left">
             <div className="bg-[#F5F9FF] w-fit rounded-2xl p-3 md:p-6 shadow-sm">
-              {/* <div className="bg-white rounded-xl p-3">
-                <h4 className="font-bold text-[18px] text-[#101828] font-inter">
-                  On the way to your bank
-                </h4>
-                <div className="flex justify-between">
-                  {" "}
-                  <p className="text-[12px] font-inter text-[#1F0ABD] mt-1">
-                    Payout expected to arrive by February 20, 2025
-                  </p>{" "}
-                  <p className="text-[10px] border border-[#D1D5DC] text-[#4A5565] px-3 py-1 rounded">
-                    Pending
-                  </p>
-                </div>
-                <div>
-                  <p className="text-[#364153] text-[12px] mt-2">Total</p>
-                </div>
-                <div className="mt-4 flex items-end justify-between gap-4">
-                  <div className="border px-4 py-3 text-sm font-medium">
-                    $135,000.00
-                  </div>
-                  <div className="mt-4 bg-gray-50 p-4 rounded-lg">
-                    <p className="text-sm font-medium text-gray-800">
-                      Looking for the status of a payout?
-                    </p>
-                    <p className="text-xs text-gray-500 mt-1">
-                      Click on a payout to view its details and where it is in
-                      the process.
-                    </p>
-                  </div>
-                </div>
-              </div> */}
+             
               <img
                 src="/proof-2.png"
                 className="max-w-full h-auto"
@@ -148,18 +96,22 @@ const RecoveredProof = () => {
           </div>
         </div>
         <div className="mt-[56px]">
-          <Button
-            variant="orange"
-            icon="/buttonarrow.png"
-            iconAlt="arrow"
-            iconWidth={18}
-            iconHeight={18}
-            className="border border-white"
-            data-aos="fade-up"
-            data-aos-duration="1500"
-          >
-            Assess My Case Free in 30 Seconds
-          </Button>
+          <Link
+                    href="#"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Button
+                      variant="orange"
+                      size="xxl"
+                      icon="/buttonarrow.png"
+                      iconAlt="arrow"
+                      iconWidth={17}
+                      iconHeight={17}
+                    >
+                      Assess My Case Free in 30 Seconds →
+                    </Button>
+                  </Link>
         </div>
       </div>
     </section>

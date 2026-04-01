@@ -69,10 +69,13 @@ const HandlingMoneyStranger = () => {
       </div>
       <div className="max-w-[1140px] mx-auto mt-[48px]">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:px-0 px-3">
-          {cardsData.map((card) => (
+          {cardsData.map((card,index) => (
             <div
               key={card.id}
               className="flex-1 bg-[#F5F9FF] hover:bg-white ps-6 py-[29px] pe-[36px] rounded-[13px] transition-shadow duration-300 hover:shadow-[5px_9px_22px_0px_#7D9BE31A,19px_35px_40px_0px_#7D9BE317,42px_79px_54px_0px_#0000000D,74px_141px_64px_0px_#00000003,116px_220px_70px_0px_#00000000]"
+             data-aos="fade-up"
+                  data-aos-duration="800"
+                  data-aos-delay={index * 150}
             >
               <div className="w-16 h-16 mb-4 rounded-full bg-[#00021D] flex items-center justify-center">
                 <img src={card.image} alt={card.head} className="w-8 h-8" />

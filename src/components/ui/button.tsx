@@ -8,7 +8,7 @@ import gsap from "gsap";
 import { cn } from "../../lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 cursor-pointer",
+  "inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 cursor-pointer",
   {
     variants: {
       variant: {
@@ -28,9 +28,13 @@ const buttonVariants = cva(
       size: {
         default: "h-9 px-4 py-2",
         sm: "h-8 rounded-md px-3 text-xs",
-        md:"px-4 py-4 text-lg w-[200px] h-[45px]",
+        md: "px-4 py-4 text-lg w-[200px] h-[45px]",
         lg: "px-4 py-4 text-lg w-[280px] h-[56px]",
         xl: "px-6 py-4 text-lg w-[310px] h-[56px]",
+
+        // ✅ FIXED XXL (responsive + no overflow)
+       xxl: "px-4 py-3 text-sm sm:text-base md:text-lg h-[56px] w-full sm:w-auto max-w-full sm:max-w-[390px] whitespace-nowrap overflow-hidden text-ellipsis",
+
         icon: "h-9 w-9",
       },
     },
@@ -38,7 +42,7 @@ const buttonVariants = cva(
       variant: "default",
       size: "default",
     },
-  },
+  }
 );
 
 export interface ButtonProps
@@ -52,82 +56,120 @@ export interface ButtonProps
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, size, asChild = false, icon, iconAlt = "", iconWidth = 20, iconHeight = 20, children, ...props }, ref) => {
+  (
+    {
+      className,
+      variant,
+      size,
+      asChild = false,
+      icon,
+      iconAlt = "",
+      iconWidth = 20,
+      iconHeight = 20,
+      children,
+      ...props
+    },
+    ref
+  ) => {
     const Comp = asChild ? Slot : "button";
     const buttonRef = React.useRef<HTMLButtonElement>(null);
     const textRef = React.useRef<HTMLSpanElement>(null);
     const iconRef = React.useRef<HTMLSpanElement>(null);
 
+    /* ✅ GSAP Animation FIXED */
     React.useEffect(() => {
-      if (variant === "orange" && buttonRef.current && textRef.current) {
+      if (variant !== "orange") return;
+      if (!buttonRef.current || !textRef.current) return;
+
+      const ctx = gsap.context(() => {
         const holdDuration = 0.3;
         const transitionDuration = 2;
-        const transitionEase = "sine.inOut";
+        const ease = "sine.inOut";
+
         const tl = gsap.timeline({ repeat: -1 });
 
+        // 🔵 Animate to blue + scale up
         tl.to(buttonRef.current, {
           backgroundColor: "#283396",
           duration: transitionDuration,
-          ease: transitionEase
+          ease,
         });
 
-        tl.to(textRef.current, {
-          fontSize: "1.25rem",
-          duration: transitionDuration,
-          ease: transitionEase
-        }, "<");
+        tl.to(
+          textRef.current,
+          {
+            scale: 1.1,
+            transformOrigin: "center",
+            duration: transitionDuration,
+            ease,
+          },
+          "<"
+        );
 
         if (iconRef.current) {
-          tl.to(iconRef.current, {
-            rotation: 90,
-            duration: transitionDuration,
-            ease: transitionEase
-          }, "<");
+          tl.to(
+            iconRef.current,
+            {
+              rotation: 90,
+              duration: transitionDuration,
+              ease,
+            },
+            "<"
+          );
         }
 
         tl.to({}, { duration: holdDuration });
 
+        // 🟠 Back to orange + normal
         tl.to(buttonRef.current, {
           backgroundColor: "#ee962d",
           duration: transitionDuration,
-          ease: transitionEase
+          ease,
         });
 
-        tl.to(textRef.current, {
-          fontSize: "1.125rem",
-          duration: transitionDuration,
-          ease: transitionEase
-        }, "<");
+        tl.to(
+          textRef.current,
+          {
+            scale: 1,
+            duration: transitionDuration,
+            ease,
+          },
+          "<"
+        );
 
         if (iconRef.current) {
-          tl.to(iconRef.current, {
-            rotation: 0,
-            duration: transitionDuration,
-            ease: transitionEase
-          }, "<");
+          tl.to(
+            iconRef.current,
+            {
+              rotation: 0,
+              duration: transitionDuration,
+              ease,
+            },
+            "<"
+          );
         }
 
         tl.to({}, { duration: holdDuration });
+      }, buttonRef);
 
-        return () => {
-          tl.kill();
-        };
-      }
+      return () => ctx.revert();
     }, [variant]);
 
     React.useImperativeHandle(ref, () => buttonRef.current!);
 
     return (
       <Comp
-        className={cn(buttonVariants({ variant, size }), className)}
         ref={buttonRef as any}
+        className={cn(buttonVariants({ variant, size }), className)}
         {...props}
       >
-        <span ref={textRef} className="inline-block">
+        {/* ✅ Prevent layout shift */}
+        <span ref={textRef} className="inline-block will-change-transform">
           {children}
         </span>
+
         {icon && (
-          <span ref={iconRef} className="inline-block ml-2">
+          <span ref={iconRef} className="inline-block ml-2 shrink-0">
             <Image
               src={icon}
               alt={iconAlt}
@@ -138,8 +180,9 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         )}
       </Comp>
     );
-  },
+  }
 );
+
 Button.displayName = "Button";
 
 export { Button, buttonVariants };

@@ -27,15 +27,17 @@ const steps = [
 
 // Positions designed at DESIGN_WIDTH × DESIGN_HEIGHT
 const BASE_POSITIONS = [
-  { x: -16, y: -272 },
+  { x: -23, y: -272 },
   { x: 308.544, y: -170.129 }, //308.544px, -170.129px
-  { x: 492.702, y: 78.554 },
+  { x: 470.702, y: 78.554 },
   { hidden: true },
 ];
 const BASE_LEFT_POSITIONS = [
   { x: -380.544, y: -140.129 },
-  { x: -536.702, y: 78.554 },
+  { x: -500.702, y: 78.554 },
 ];
+
+
 
 const DESIGN_WIDTH = 1140;
 const DESIGN_HEIGHT = 420;
@@ -46,14 +48,28 @@ interface Dims {
 }
 
 export default function CircularSlider() {
+  const contentRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const [dims, setDims] = useState<Dims>({ w: DESIGN_WIDTH, h: DESIGN_HEIGHT });
+useLayoutEffect(() => {
+  if (!contentRef.current) return;
 
+  const tl = gsap.timeline();
+
+  tl.to(contentRef.current, {
+    opacity: 0,
+    y: 20,
+    duration: 0.25,
+  }).to(contentRef.current, {
+    opacity: 1,
+    y: 0,
+    duration: 0.4,
+  });
+}, [active]);
   /* ── Track container size ── */
   useLayoutEffect(() => {
-    ScrollTrigger.normalizeScroll(true);
     const read = () => {
       if (!containerRef.current) return;
       setDims({
@@ -124,84 +140,106 @@ export default function CircularSlider() {
   const dotsTop = imgTop + imgH * 0.95;
 
   return (
-    <section ref={sectionRef} className="w-100">
-      <div className="h-screen bg-[#F5F9FF] sm:bg-white overflow-hidden pt-[100px] flex flex-col items-center">
-        <div className="max-w-4xl mx-auto w-full px-6 pt-3 sm:pt-5 flex-shrink-0">
+    <section ref={sectionRef} className="w-full">
+      <div className="h-screen bg-white overflow-hidden pt-[100px]  flex flex-col items-center">
+        <div
+          className="max-w-4xl mx-auto w-full px-6 pt-3 sm:pt-5 flex-shrink-0"
+          data-aos="fade-up"
+        >
           <div className="mb-1 sm:mb-2">
             <p className="text-[#EF962C] w-fit mx-auto text-[13px] md:text-[16px] font-semibold bg-[#fef5ea] px-4 py-1 border-2 border-[#EF962C] rounded-[20px]">
               Our Process
             </p>
           </div>
+
           <div className="text-center">
-            <h2 className="text-[22px] sm:text-[32px] md:text-[44px] leading-tight font-bold text-[#00021D]">
+            <h2 className="text-[36px] sm:text-[39px] md:text-[44px] leading-tight font-bold text-[#00021D]">
               How We Release
             </h2>
             <h2
-              className="text-[28px] sm:text-[38px] lg:text-[56px] leading-[110%] font-bold italic bg-gradient-to-r from-[#1447E6] to-[#B039CE] bg-clip-text text-transparent"
+              className="text-[49px] sm:text-[49px] lg:text-[56px] leading-[110%] font-bold italic bg-gradient-to-r from-[#1447E6] to-[#B039CE] bg-clip-text text-transparent"
               style={{ fontFamily: '"Times New Roman", serif' }}
             >
               Frozen Funds
             </h2>
           </div>
-          <p className="mt-1 sm:mt-2 font-inter text-[#364153] text-center text-[14px] sm:text-[16px] md:text-[18px] mb-1 sm:mb-2">
+
+          <p className="mt-1 sm:mt-2 font-inter text-[#364153] text-center sm:text-[16px] md:text-[18px] mb-1 sm:mb-2">
             A proven 4-step process that works every time.
           </p>
         </div>
 
         <div
           ref={containerRef}
-          className="relative w-full max-w-[1140px] mx-auto overflow-hidden mt-[50px] md:mt-[60px]"
-          style={{ aspectRatio: `${DESIGN_WIDTH} / ${DESIGN_HEIGHT}`, minHeight: 220, maxHeight: "55vh" }}
+          className="relative flex-1 min-h-0 w-full max-w-[1140px] mx-auto overflow-hidden mt-[50px] md:mt-[100px] "
         >
           {/* Arc background — pinned to top */}
           <Image
             src="/Mask-group-2.png"
             alt="semicircle"
             fill
-            className="object-contain object-top "
+            className="object-contain object-top max-[540px]:hidden"
             priority
           />
-          {/* Desktop gradient — fades to white */}
+          <Image
+            src="/Group-mobile-bg-2.svg"
+            alt="semicircle"
+            fill
+            className="object-contain object-top hidden max-[540px]:block"
+            priority
+          />
           <div
-            className="pointer-events-none absolute bottom-0 left-0 w-full hidden sm:block"
+            className="pointer-events-none absolute bottom-0 z-30 left-0 w-full sm:block hidden"
             style={{
               height: 260,
-              background: "linear-gradient(to top, #ffffff 0%, #ffffffcc 50%, transparent 100%)",
+              background:
+                "linear-gradient(to top, #ffffff 0%, #ffffffcc 50%, transparent 100%)",
               top: imgH * 0.55,
             }}
           />
-          {/* Mobile gradient — fades to the mobile bg colour */}
-          <div
-            className="pointer-events-none absolute bottom-0 left-0 w-full block sm:hidden"
-            style={{
-              height: 260,
-              background: "linear-gradient(to top, #F5F9FF 0%, #F5F9FFcc 50%, transparent 100%)",
-              top: imgH * 0.55,
-            }}
-          />
-
           {/* ── Centre content ── */}
           <div
-            className="absolute left-1/2 w-full px-4 -translate-x-1/2 -translate-y-1/2  text-center"
+            className="absolute left-1/2 w-full px-4 -translate-x-1/2 -translate-y-1/2  text-center max-[540px]:hidden"
             style={{ top: contentAnchorTop }}
+            ref={contentRef}
           >
             <h2
-              className="font-bold bg-gradient-to-r from-[#1447E6] to-[#B039CE] bg-clip-text text-transparent"
-              style={{ fontSize: Math.max(13, Math.min(24, 24 * scale)) }}
+              className="font-bold text-[24px] bg-gradient-to-r from-[#1447E6] to-[#B039CE] bg-clip-text text-transparent"
+              // style={{ fontSize: Math.max(13, Math.min(24, 24 * scale)) }}
             >
               {steps[active].title}
             </h2>
             <p
-              className="text-[#364153] font-inter mt-1 mx-auto leading-[1.6]"
+              className="text-[#364153] text-[18px] font-inter mt-1 mx-auto leading-[1.6]"
               style={{
-                fontSize: Math.max(11, Math.min(18, 18 * scale)),
+                // fontSize: Math.max(11, Math.min(18, 18 * scale)),
                 maxWidth: Math.min(453, imgW * 0.6),
               }}
             >
               {steps[active].desc}
             </p>
           </div>
-
+          {/*For Mobile Adjustment */}
+          <div
+            className="absolute left-1/2 mobile w-full px-4 -translate-x-1/2 -translate-y-1/2  text-center max-[540px]:block hidden"
+            style={{ bottom: "200px" }}
+          >
+            <h2
+              className="font-bold text-[24px] bg-gradient-to-r from-[#1447E6] to-[#B039CE] bg-clip-text text-transparent"
+              // style={{ fontSize: Math.max(13, Math.min(24, 24 * scale)) }}
+            >
+              {steps[active].title}
+            </h2>
+            <p
+              className="text-[#364153] font-inter mt-1 mx-auto leading-[1.6] text-[18px] max-w-[265px]"
+              // style={{
+              //   fontSize: Math.max(11, Math.min(18, 18 * scale)),
+              //   maxWidth: Math.min(453, imgW * 0.6),
+              // }}
+            >
+              {steps[active].desc}
+            </p>
+          </div>
           {/* ── Step dots ── */}
           <div
             className="absolute left-1/2 -translate-x-1/2 -translate-y-1/2"
@@ -224,15 +262,12 @@ export default function CircularSlider() {
                   | { hidden: true };
               }
 
-              const dotSize = Math.max(22, Math.min(40, 40 * scale));
-              const fontSize = Math.max(8, Math.min(14, 14 * scale));
-
               if ("hidden" in pos) {
                 return (
                   <div
                     key={i}
                     className="absolute opacity-0 pointer-events-none"
-                    style={{ width: dotSize, height: dotSize }}
+                    style={{ width: 40, height: 40 }}
                   />
                 );
               }
@@ -243,13 +278,13 @@ export default function CircularSlider() {
                   className={`absolute rounded-md flex items-center justify-center text-[#00021D] transition-all duration-500 ${
                     i === active
                       ? "bg-[#EE952D] scale-110 text-white"
-                      : "bg-white shadow-[0px_0px_4px_0px_#00000024]"
+                      : "bg-white shadow-[0px_0px_1px_0px_#00000036,0px_0px_1px_0px_#00000021,0px_0px_1px_0px_#0000000A,0px_0px_1px_0px_#00000000]"
                   }`}
                   style={{
                     transform: `translate(${pos.x * scale}px, ${pos.y * scale}px)`,
-                    width: dotSize,
-                    height: dotSize,
-                    fontSize,
+                    width: "40px",
+                    height: "40px",
+                    fontSize: "20px",
                   }}
                 >
                   {String(i + 1).padStart(2, "0")}
@@ -257,19 +292,36 @@ export default function CircularSlider() {
               );
             })}
           </div>
-
           {/* ── Pagination ── */}
           <div
-            className="absolute left-1/2 -translate-x-1/2 text-sm text-gray-600 whitespace-nowrap"
+            className="absolute left-1/2 -translate-x-1/2  text-inter z-40 mt-3 whitespace-nowrap max-[540px]:hidden"
             style={{ top: paginationTop }}
+          >
+           <p className="text-[#00021D] text-sm">{String(active + 1).padStart(2, "0")} / 04</p> 
+          </div>
+           <div
+            className="absolute left-1/2 -translate-x-1/2 text-[#00021D] text-sm z-40 whitespace-nowrap max-[540px]:block hidden"
+            style={{ bottom: 150 }}
           >
             {String(active + 1).padStart(2, "0")} / 04
           </div>
-
           {/* ── Progress dots ── */}
           <div
-            className="absolute left-1/2 -translate-x-1/2 flex gap-2"
+            className="absolute left-1/2 -translate-x-1/2 mt-4 z-40 flex gap-2 max-[540px]:hidden"
             style={{ top: dotsTop }}
+          >
+            {steps.map((_, i) => (
+              <div
+                key={i}
+                className={`h-2 rounded-full transition-all duration-300 ${
+                  i === active ? "bg-orange-500 w-6" : "bg-gray-300 w-2"
+                }`}
+              />
+            ))}
+          </div>
+          <div
+            className="absolute left-1/2 -translate-x-1/2 flex z-40 gap-2 max-[540px]:flex hidden"
+            style={{ bottom: 130 }}
           >
             {steps.map((_, i) => (
               <div

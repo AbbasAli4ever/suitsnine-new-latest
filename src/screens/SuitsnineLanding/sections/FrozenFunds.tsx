@@ -3,15 +3,17 @@ import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import Link from "next/link";
 import React, { useState } from "react";
-
 const FrozenFunds = () => {
   const [isOpen, setIsOpen] = useState(false);
+ 
+
+ 
   return (
     <section className="w-full bg-[#00021D] py-[59px] lg:px-0 px-4">
       <div className="max-w-[996px] mx-auto">
         <div className="w-full text-center">
           {" "}
-          <h1 className="text-[35px] md:text-[54px] text-[white] leading-[110%] font-bold">
+          <h1 className="text-[36px] md:text-[54px] text-[white] leading-[110%] font-bold">
             How We Release <br />
             <span
               style={{ fontFamily: '"Times New Roman", serif' }}
@@ -26,7 +28,7 @@ const FrozenFunds = () => {
           </p>
         </div>
         <div className="mt-[48px]">
-          <div className="w-full border border-[#393B56] rounded-[16px]">
+          <div className="w-full border border-[#393B56] rounded-[16px]" data-aos="fade-up" data-aos-duration="700">
             <div
               className="relative w-full h-[320px] md:h-[420px] lg:h-[560px]"
               onClick={() => setIsOpen(true)}

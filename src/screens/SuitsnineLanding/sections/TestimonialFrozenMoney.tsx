@@ -30,7 +30,7 @@ const TestimonialFrozenMoney = () => {
                     Let&#39;s Talk
                   </span>
                 </div> */}
-                <h2 className="text-center text-[40.5px] leading-[110%] tracking-[-0.02em] font-bold text-white">
+                <h2 className="text-center text-[31px] md:text-[40.5px] leading-[110%] tracking-[-0.02em] font-bold text-white">
                   Your Money is Frozen <br /> Right Now.
                 </h2>
 
@@ -46,19 +46,22 @@ const TestimonialFrozenMoney = () => {
               target="_blank"
               rel="noopener noreferrer"
             >
-              <Button
-                variant="orange"
-                size="xl"
-                icon="/buttonarrow.png"
-                iconAlt="arrow"
-                iconWidth={34}
-                iconHeight={34}
-                className="border border-white"
-                data-aos="fade-up"
-                data-aos-duration="1500"
-              >
-                Get Your Free Case Analysis
-              </Button>
+             <Link
+                    href="#"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Button
+                      variant="orange"
+                      size="xxl"
+                      icon="/buttonarrow.png"
+                      iconAlt="arrow"
+                      iconWidth={17}
+                      iconHeight={17}
+                    >
+                      Assess My Case Free in 30 Seconds
+                    </Button>
+                  </Link>
             </Link>
             <div>
               <p className="text-white flex flex-wrap items-center justify-center text-[12px] font-inter">
