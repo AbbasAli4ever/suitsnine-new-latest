@@ -2,12 +2,48 @@
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import Link from "next/link";
-import React, { useState } from "react";
+import { Question } from '@/screens/Questions/Question';
+import gsap from "gsap";
+import React, { useRef, useState } from "react";
 const FrozenFunds = () => {
-  const [isOpen, setIsOpen] = useState(false);
- 
+    const [showQuestions, setShowQuestions] = useState(false);
+    const questionsRef = useRef<HTMLDivElement>(null);
+const handleButtonClick = () => {
+    setShowQuestions(true);
 
- 
+    // Wait for next frame to ensure DOM is updated
+    requestAnimationFrame(() => {
+      if (questionsRef.current) {
+        // Set initial position (off-screen to the right)
+        gsap.set(questionsRef.current, {
+          x: '100%',
+          opacity: 0,
+        });
+
+        // Animate slide in from right
+        gsap.to(questionsRef.current, {
+          x: 0,
+          opacity: 1,
+          duration: 1.2,
+          ease: 'power3.out',
+        });
+      }
+    });
+  };
+  const handleBackClick = () => {
+    if (questionsRef.current) {
+      // Animate slide out to the right
+      gsap.to(questionsRef.current, {
+        x: '100%',
+        opacity: 0,
+        duration: 1.2,
+        ease: 'power3.out',
+        onComplete: () => {
+          setShowQuestions(false);
+        },
+      });
+    }
+  };
   return (
     <section className="w-full bg-[#00021D] py-[59px] lg:px-0 px-4">
       <div className="max-w-[996px] mx-auto">
@@ -28,36 +64,24 @@ const FrozenFunds = () => {
           </p>
         </div>
         <div className="mt-[48px]">
-          <div className="w-full border border-[#393B56] rounded-[16px]" data-aos="fade-up" data-aos-duration="700">
+          <div
+            className="w-full border border-[#393B56] rounded-[16px]"
+            data-aos="fade-up"
+            data-aos-duration="700"
+          >
             <div
-              className="relative w-full h-[320px] md:h-[420px] lg:h-[560px]"
-              onClick={() => setIsOpen(true)}
+              className="relative w-full h-[320px] md:h-[420px] lg:h-[559px] overflow-hidden"
+             
             >
-              <Image
-                src="/video-image.png"
-                alt="video thumbnail"
-                fill
-                className="object-cover rounded-t-[16px] cursor-pointer"
+              <video
+                src="/frozen-funds-video.mp4"
+                autoPlay
+                muted
+                loop
+                playsInline
+                className="w-full h-full object-cover"
               />
             </div>
-            {isOpen && (
-              <div className="fixed inset-0 bg-black/100 flex items-center justify-center z-50">
-                <div className="relative w-[90%] max-w-[900px] aspect-video">
-                  <button
-                    className="absolute top-2 right-2 text-white text-2xl z-10"
-                    onClick={() => setIsOpen(false)}
-                  >
-                    ✕
-                  </button>
-                  <video
-                    src="/frozen-funds-video.mp4" // replace with your video file
-                    controls
-                    autoPlay
-                    className="w-full rounded-lg"
-                  />
-                </div>
-              </div>
-            )}
             {/* Bottom Content bg-gradient-to-t from-black/90 to-transparent*/}
             <div className="w-full bg-[#04050d] rounded-b-[16px] p-[24px]">
               {/* Text */}
@@ -74,11 +98,7 @@ const FrozenFunds = () => {
 
                 {/* Button */}
                 <div className="mt-4 lg:mt-0">
-                  <Link
-                    href="#"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
+                
                     <Button
                       variant="orange"
                       size="md"
@@ -86,10 +106,11 @@ const FrozenFunds = () => {
                       iconAlt="arrow"
                       iconWidth={17}
                       iconHeight={17}
+                      onClick={handleButtonClick}
                     >
                       Check My case
                     </Button>
-                  </Link>
+                  
                   {/* <Button
                     variant="orange"
                     icon="/buttonarrow.png"
@@ -108,6 +129,15 @@ const FrozenFunds = () => {
           </div>
         </div>
       </div>
+      {showQuestions && (
+                  <div
+                    ref={questionsRef}
+                    className="fixed inset-0 z-50 overflow-auto"
+                    style={{ willChange: 'transform, opacity' }}
+                  >
+                    <Question onBack={handleBackClick} />
+                  </div>
+                )}
     </section>
   );
 };

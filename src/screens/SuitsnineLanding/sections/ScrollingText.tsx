@@ -55,7 +55,7 @@ export function ScrollingText() {
       scrollTrigger: {
         trigger: sectionRef.current,
         start: "top center",
-        end: "+=50", // gives scroll space
+        end: "+=0", // gives scroll space
         pin: true,
         pinSpacing: true,
         scrub: 1,

@@ -37,7 +37,7 @@ export const FooterSection = () => {
       <div className="relative w-full bg-[#ffffff] pt-[50px] sm:pt-[50px] md:pt-[50px] xl:pt-[50px] pb-0">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-12 lg:px-20 xl:px-[50px]">
           <div className="flex flex-col gap-8 sm:gap-10 md:gap-12 xl:gap-[45px]">
-            <div className="flex flex-col xl:flex-row items-start gap-8 sm:gap-10 md:gap-16 lg:gap-20 xl:gap-24">
+            <div className="flex flex-col xl:flex-row items-start gap-8 flex-wrap sm:gap-10 md:gap-16 lg:gap-20 xl:gap-24">
               <div className="flex items-center gap-[5.08px] w-full lg:w-auto justify-start lg:justify-start">
                 <img
                   className="w-48 sm:w-40 md:w-48 lg:w-72 h-auto"
@@ -49,7 +49,7 @@ export const FooterSection = () => {
               </div>
 
               <div className="flex flex-col sm:flex-row items-start justify-center sm:justify-around gap-8 sm:gap-12 md:gap-20 lg:gap-28 xl:gap-36 flex-1 w-full">
-                <div className="flex flex-col sm:flex-row flex-wrap items-start justify-between sm:justify-start gap-8 sm:gap-12 md:gap-16 lg:gap-16 xl:gap-20 flex-1 w-full sm:w-auto">
+                <div className="flex flex-col sm:flex-row flex-wrap items-start justify-between sm:justify-evenly gap-8 flex-1 w-full sm:w-auto">
                   
                   {/* Useful Links */}
                   <nav className="w-full sm:w-[149px]" data-aos="fade-up" data-aos-duration="1200">

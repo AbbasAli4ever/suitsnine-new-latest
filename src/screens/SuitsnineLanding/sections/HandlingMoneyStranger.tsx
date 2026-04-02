@@ -141,7 +141,7 @@ const HandlingMoneyStranger = () => {
           ))}
         </div>
       </div>
-      <div className="max-w-[1121px] mx-auto mt-[48px]">
+      <div className="max-w-[1121px] mx-auto mt-[48px] xl:px-0 px-3">
         <div className="w-full rounded-[14px] md:p-[30px] p-[20px] bg-[#F4F3FF] shadow-[0px_3.69px_5.53px_-3.69px_#DBEAFE80,0px_9.22px_13.83px_-2.77px_#DBEAFE80] border-[0.92px] border-[#DBEAFE]">
           <h2 className="text-[22px] font-bold text-[#0F172B] text-center">
             No Recovery, No Fee. Guaranteed.

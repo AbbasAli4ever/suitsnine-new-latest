@@ -1,7 +1,6 @@
 "use client";
-import React from "react";
-import { useEffect, useRef } from "react";
-import { motion } from "framer-motion";
+import React, { useRef } from "react";
+import { motion, useMotionValue, useAnimationFrame } from "framer-motion";
 
 const reviewsRow1 = [
   {
@@ -49,12 +48,38 @@ const reviewsRow2 = [
   },
 ];
 const ReviewSection = () => {
-  const row1Ref = useRef(null);
-  const row2Ref = useRef(null);
+  const x1 = useMotionValue(0);
+  const x2 = useMotionValue(0);
+  const row1Ref = useRef<HTMLDivElement>(null);
+  const row2Ref = useRef<HTMLDivElement>(null);
+  const isHovered = useRef(false);
+  const x2Initialized = useRef(false);
 
   // duplicate for seamless loop
   const loopRow1 = [...reviewsRow1, ...reviewsRow1];
   const loopRow2 = [...reviewsRow2, ...reviewsRow2];
+
+  useAnimationFrame((_, delta) => {
+    const speed = isHovered.current ? 0.02 : 0.06; // px per ms
+
+    if (row1Ref.current) {
+      const halfWidth = row1Ref.current.scrollWidth / 2;
+      let next = x1.get() - speed * delta;
+      if (next <= -halfWidth) next += halfWidth;
+      x1.set(next);
+    }
+
+    if (row2Ref.current) {
+      const halfWidth = row2Ref.current.scrollWidth / 2;
+      if (!x2Initialized.current) {
+        x2.set(-halfWidth);
+        x2Initialized.current = true;
+      }
+      let next = x2.get() + speed * delta;
+      if (next >= 0) next -= halfWidth;
+      x2.set(next);
+    }
+  });
 
   return (
     <section className="md:py-20 py-10 bg-white overflow-hidden" >
@@ -78,16 +103,16 @@ const ReviewSection = () => {
       </div>
 
       {/* Continuous Slider */}
-      <div className="mt-12 relative">
+      <div
+        className="mt-12"
+        onMouseEnter={() => { isHovered.current = true; }}
+        onMouseLeave={() => { isHovered.current = false; }}
+      >
+      <div className="relative">
         <motion.div
           ref={row1Ref}
           className="flex gap-6 w-max px-6"
-          animate={{ x: ["0%", "-50%"] }}
-          transition={{
-            ease: "linear",
-            duration: 20,
-            repeat: Infinity,
-          }}
+          style={{ x: x1 }}
         >
           {loopRow1.map((review, i) => (
             <div
@@ -136,12 +161,7 @@ const ReviewSection = () => {
         <motion.div
           ref={row2Ref}
           className="flex gap-6 w-max px-6"
-          animate={{ x: ["-50%", "0%"] }}
-          transition={{
-            ease: "linear",
-            duration: 20,
-            repeat: Infinity,
-          }}
+          style={{ x: x2 }}
         >
           {loopRow2.map((review, i) => (
             <div
@@ -185,6 +205,7 @@ const ReviewSection = () => {
             </div>
           ))}
         </motion.div>
+      </div>
       </div>
     </section>
   );

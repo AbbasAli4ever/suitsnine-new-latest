@@ -59,7 +59,7 @@ const TestimonialFrozenMoney = () => {
                       iconWidth={17}
                       iconHeight={17}
                     >
-                      Assess My Case Free in 30 Seconds
+                      Get Your Free Case Analysis
                     </Button>
                   </Link>
             </Link>
