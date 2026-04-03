@@ -1,9 +1,50 @@
-import React from "react";
-import { Button } from "../../../components/ui/button";
+"use client"
+import React, { useRef, useState } from "react";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "../../../components/ui/card";
 import { TextFade } from "@/components/animation/TextFade";
 import Link from "next/link";
+import { Question } from "@/screens/Questions/Question";
+import gsap from "gsap";
 const TestimonialFrozenMoney = () => {
+  const [showQuestions, setShowQuestions] = useState(false);
+ const questionsRef = useRef<HTMLDivElement | null>(null);
+  const handleButtonClick = () => {
+    setShowQuestions(true);
+  
+  
+    requestAnimationFrame(() => {
+      if (questionsRef.current) {
+        // Set initial position (off-screen to the right)
+        gsap.set(questionsRef.current, {
+          x: "100%",
+          opacity: 0,
+        });
+
+        // Animate slide in from right
+        gsap.to(questionsRef.current, {
+          x: 0,
+          opacity: 1,
+          duration: 1.2,
+          ease: "power3.out",
+        });
+      }
+    });
+  };
+  const handleBackClick = () => {
+    if (questionsRef.current) {
+      // Animate slide out to the right
+      gsap.to(questionsRef.current, {
+        x: "100%",
+        opacity: 0,
+        duration: 1.2,
+        ease: "power3.out",
+        onComplete: () => {
+          setShowQuestions(false);
+        },
+      });
+    }
+  };
   return (
     <section className="w-full bg-white">
       <div className="flex w-full justify-center z-10 px-4 relative py-14 sm:py-0">
@@ -41,28 +82,17 @@ const TestimonialFrozenMoney = () => {
                 </p>
               </div>
             </TextFade>
-            <Link
-              href="https://api.whatsapp.com/send?phone=447848102776"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-             <Link
-                    href="#"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <Button
-                      variant="orange"
-                      size="xxl"
-                      icon="/buttonarrow.png"
-                      iconAlt="arrow"
-                      iconWidth={17}
-                      iconHeight={17}
-                    >
-                      Get Your Free Case Analysis
-                    </Button>
-                  </Link>
-            </Link>
+              <Button
+                          variant="orange"
+                          size="xxl"
+                          icon="/buttonarrow.png"
+                          iconAlt="arrow"
+                          iconWidth={17}
+                          iconHeight={17}
+                           onClick={handleButtonClick}
+                        >
+                          Assess My Case Free in 30 Seconds
+                        </Button>
             <div>
               <p className="text-white flex flex-wrap items-center justify-center text-[12px] font-inter">
                 <span className="inline-flex items-center me-[12px]">
@@ -105,6 +135,15 @@ const TestimonialFrozenMoney = () => {
           </CardContent>
         </Card>
       </div>
+      {showQuestions && (
+              <div
+                ref={questionsRef}
+                className="fixed inset-0 z-50 overflow-auto"
+                style={{ willChange: "transform, opacity" }}
+              >
+                <Question onBack={handleBackClick} />
+              </div>
+            )}
     </section>
   );
 };

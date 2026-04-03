@@ -222,7 +222,7 @@ useLayoutEffect(() => {
           {/*For Mobile Adjustment */}
           <div
             className="absolute left-1/2 mobile w-full px-4 -translate-x-1/2 -translate-y-1/2  text-center max-[540px]:block hidden"
-            style={{ bottom: "200px" }}
+            style={{ bottom: "120px" }}
           >
             <h2
               className="font-bold text-[24px] bg-gradient-to-r from-[#1447E6] to-[#B039CE] bg-clip-text text-transparent"
@@ -301,7 +301,7 @@ useLayoutEffect(() => {
           </div>
            <div
             className="absolute left-1/2 -translate-x-1/2 text-[#00021D] text-sm z-40 whitespace-nowrap max-[540px]:block hidden"
-            style={{ bottom: 150 }}
+            style={{ bottom: 100 }}
           >
             {String(active + 1).padStart(2, "0")} / 04
           </div>
