@@ -231,7 +231,7 @@ useLayoutEffect(() => {
               {steps[active].title}
             </h2>
             <p
-              className="text-[#364153] font-inter mt-1 mx-auto leading-[1.6] text-[18px] max-w-[265px]"
+              className="text-[#364153] font-inter mt-1 mx-auto leading-[1.6] md:text-[18px] text-[15px] max-w-[265px]"
               // style={{
               //   fontSize: Math.max(11, Math.min(18, 18 * scale)),
               //   maxWidth: Math.min(453, imgW * 0.6),
