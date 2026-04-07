@@ -4,7 +4,7 @@
   "description": "A Next.js project converted from Anima using the Shadcn UI library",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build", 
     "start": "next start",
     "lint": "next lint" 
   },
