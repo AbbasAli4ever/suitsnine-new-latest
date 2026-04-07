@@ -43,7 +43,7 @@ export const SuitsnineLanding = (): JSX.Element => {
       {/* <RecoveryPartnerSection /> */}
       {/* <StepProcessSection /> */}
       <HandlingMoneyStranger/>
-      <MoneyBack/>
+      {/* <MoneyBack/> */}
         <ReviewSection/>
       {/* <TrustedSection /> */}
       <TestimonialsSection />
