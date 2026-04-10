@@ -27,7 +27,7 @@ const scrollingNumbers = ["1", "2", "3", "4", "56", "7", "8", "9"];
 
 export const SuitsnineLanding = (): JSX.Element => {
   return (
-    <div className="bg-[#f0f3ff] overflow-hidden w-full justify-center mx-auto relative pt-20">
+    <div className="bg-white overflow-hidden w-full justify-center mx-auto relative pt-20">
        <HeroSection />
        <FundsRecover/>
        <FrozenFunds/>
@@ -51,8 +51,7 @@ export const SuitsnineLanding = (): JSX.Element => {
       <FooterSection />
       <div
         className="fixed bottom-6 right-8 z-50 animate-whatsappGlow rounded-full cursor-pointer"
-        data-aos="zoom-in"
-        data-aos-delay="1000"
+        
       >
         <a
           href="https://api.whatsapp.com/send?phone=447848102776"

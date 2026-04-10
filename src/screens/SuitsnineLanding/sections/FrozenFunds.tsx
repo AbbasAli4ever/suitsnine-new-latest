@@ -49,7 +49,7 @@ const handleButtonClick = () => {
       <div className="max-w-[996px] mx-auto">
         <div className="w-full text-center">
           {" "}
-          <h1 className="text-[36px] md:text-[54px] text-[white] leading-[110%] font-bold">
+          <h1 className="text-[36px] md:text-[54px] mb-0 xl:mb-1 text-[white] leading-[110%] font-bold">
             How We Release <br />
             <span
               style={{ fontFamily: '"Times New Roman", serif' }}

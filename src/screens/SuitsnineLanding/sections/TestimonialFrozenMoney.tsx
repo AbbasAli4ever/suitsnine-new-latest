@@ -51,7 +51,7 @@ const TestimonialFrozenMoney = () => {
         <Card
           data-aos="fade-up"
           data-aos-duration="1500"
-          className="w-full max-w-[1000px] rounded-[15px] z-auto sm:z-50 bg-[linear-gradient(90deg,rgba(31,44,143,1)_0%,rgba(9,13,41,1)_100%)] border-0"
+          className="w-full max-w-[1150px] rounded-[15px] z-auto sm:z-50 bg-[linear-gradient(90deg,rgba(31,44,143,1)_0%,rgba(9,13,41,1)_100%)] border-0"
         >
           <CardContent className="flex flex-col items-center gap-6 sm:gap-7 md:gap-8 lg:gap-9 xl:gap-9 px-6 sm:px-10 md:px-16 lg:px-24 xl:px-[70px] py-8 sm:py-10 md:py-12 lg:py-14 xl:py-[50px]">
             <TextFade direction="up">
@@ -84,14 +84,14 @@ const TestimonialFrozenMoney = () => {
             </TextFade>
               <Button
                           variant="orange"
-                          size="xxl"
+                          size="sp"
                           icon="/buttonarrow.png"
                           iconAlt="arrow"
                           iconWidth={17}
                           iconHeight={17}
                            onClick={handleButtonClick}
                         >
-                          Assess My Case Free in 30 Seconds
+                          Get Your Free Case Analysis
                         </Button>
             <div>
               <p className="text-white flex flex-wrap items-center justify-center text-[12px] font-inter">

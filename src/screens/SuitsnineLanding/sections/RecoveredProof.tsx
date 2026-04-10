@@ -52,7 +52,7 @@ const RecoveredProof = () => {
           <div className=" text-center">
             {" "}
             <span className="text-[#EF962C] md:text-[16px] text-[14px] font-semibold bg-[#fef5ea] px-4 py-1 border-2 border-solid border-[#EF962C] rounded-[20px]">
-              Proof of Results
+              PROOF OF RESULTS
             </span>
           </div>
 
@@ -61,7 +61,7 @@ const RecoveredProof = () => {
               $15M+ Recovered.
             </h2>
             <h2
-              className="lg:text-[56px] leading-[110%] text-[28px] font-bold italic bg-gradient-to-r from-[#1447E6] to-[#B039CE] bg-clip-text text-transparent"
+              className="lg:text-[56px] text-[28px] font-bold italic bg-gradient-to-r from-[#1447E6] to-[#B039CE] bg-clip-text text-transparent"
               style={{ fontFamily: '"Times New Roman", serif' }}
             >
               Here's The Proof.

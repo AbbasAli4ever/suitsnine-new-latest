@@ -28,13 +28,13 @@ const buttonVariants = cva(
       size: {
         default: "h-9 px-4 py-2",
         sm: "h-8 rounded-md px-3 text-xs",
-        md: "px-4 py-4 text-lg w-[200px] h-[45px]",
-        lg: "px-4 py-4 text-lg w-[280px] h-[56px]",
-        xl: "px-6 py-4 text-lg w-[310px] h-[56px]",
+        md: "px-2 py-4 text-lg w-[200px] h-[45px]",
+        lg: "px-4 py-4 text-lg w-[240px] h-[56px]",
+        xl: "px-6 py-4 text-lg w-[340px] h-[56px]",
 
         // ✅ FIXED XXL (responsive + no overflow)
-       xxl: "px-4 py-3 text-sm sm:text-base md:text-lg h-[56px] w-full sm:w-auto max-w-full sm:max-w-[390px] whitespace-nowrap overflow-hidden text-ellipsis",
-
+       xxl: "px-2 py-3 text-sm sm:text-base md:text-lg h-[56px] w-full sm:w-[420px] max-w-full sm:max-w-[420px] whitespace-nowrap overflow-hidden text-ellipsis",
+sp: "px-2 py-3 text-sm w-[280px] h-[56px]",
         icon: "h-9 w-9",
       },
     },

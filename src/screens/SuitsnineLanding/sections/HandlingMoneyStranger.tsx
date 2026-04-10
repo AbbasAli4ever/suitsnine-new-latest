@@ -16,7 +16,7 @@ const HandlingMoneyStranger = () => {
     },
     {
       id: 2,
-      image: "Lock.png",
+      image: "Shield.png",
       head: "Legal. Compliance. Risk. All Under One Roof.",
       text: "Fund recovery requires three distinct skill sets working in sync. Most firms only have one. We have all three.",
       list: [
@@ -27,7 +27,7 @@ const HandlingMoneyStranger = () => {
     },
     {
       id: 3,
-      image: "Shield.png",
+      image: "lock.png",
       head: "Registered & Licensed",
       text: "Suitsnine is a formally registered business entity. All legal actions are executed by licensed professionals.",
       list: [

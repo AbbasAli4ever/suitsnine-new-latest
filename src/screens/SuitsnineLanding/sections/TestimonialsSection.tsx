@@ -52,7 +52,7 @@ const faqItems = [
 
 export const TestimonialsSection = () => {
   return (
-    <section className="flex flex-col w-full bg-white items-start relative z-10 ">
+    <section className="flex flex-col w-full bg-white items-start relative z-10 mt-0 xl:mt-20">
       <div
         className="relative w-full max-w-[1440px] mx-auto"
         data-aos="fade-up"
@@ -128,7 +128,7 @@ export const TestimonialsSection = () => {
                     data-aos-duration={item.duration}
                   >
                     {/* Accordion Trigger (Header) */}
-                    <AccordionTrigger className="flex items-center justify-between bg-[#F5F9FF] p-6 hover:no-underline">
+                    <AccordionTrigger className="flex items-center justify-between bg-[#F5F9FF] p-4 hover:no-underline">
                       <span className="text-base font-semibold text-gray-900 text-left">
                         {item.question}
                       </span>

@@ -119,7 +119,7 @@ const successRate = 90;
 
   return (
     <>
-        <section className="w-full max-w-[1440px] mx-auto pb-4 pt-8 sm:pt-12 sm:pb-[60px] py-8 px-4 md:px-0 lg:px-5 xl:px-20 relative overflow-hidden">
+        <section className="w-full max-w-[1440px] mx-auto pb-4 pt-8 sm:pt-12 xl:pt-24 sm:pb-[60px] py-8 px-4 md:px-0 lg:px-5 xl:px-20 relative overflow-hidden">
       {/* Background dots image */}
       <Image
         src="/dots-bg.png"
@@ -134,12 +134,12 @@ const successRate = 90;
       <img
         src="/wise-badge.png"
         alt="wise-badge"
-        className="hidden md:block absolute left-[60px] xl:left-[160px] top-[280px] xl:top-[320px] w-28 rotate-[0deg] z-10"
+        className="hidden md:block absolute left-[60px] xl:left-[120px] top-[280px] xl:top-[198px] w-28 rotate-[0deg] z-10"
       />
       <img
-        src="/stripe-badge.png"
+        src="/stripe.svg"
         alt="stripe-badge"
-        className="hidden md:block absolute right-16 lg:right-32 top-20 w-20 z-10"
+        className="hidden md:block absolute right-16 lg:right-32 top-20 xl:top-16 w-30 z-10"
       />
 
       {/* Tag */}
@@ -174,7 +174,7 @@ const successRate = 90;
       </p>
 
       {/* Stats + Button */}
-      <div className="flex flex-col lg:flex-row justify-center items-center  mr-0 xl:mr-12 gap-2 sm:gap-6 mt-6 sm:mt-8 relative z-10">
+      <div className="flex flex-col lg:flex-row justify-center items-center mr-0 xl:mr-12 gap-2 sm:gap-6 xl:gap-12 ml-0 xl:ml-10 mt-6 sm:mt-8 relative z-10">
         <div className="hidden lg:flex text-center items-center gap-2">
           {/* Three overlapping avatars */}
           <div className="flex items-center -space-x-3">
@@ -226,7 +226,7 @@ const successRate = 90;
         >
           <Button
             variant="orange"
-            size="xl"
+            size="lg"
             icon="/buttonarrow.png"
             iconAlt="arrow"
             iconWidth={24}
@@ -291,7 +291,7 @@ const successRate = 90;
       </div>
 
       {/* Bottom frames */}
-      <div className="flex justify-center items-start h-[300px] md:h-[400px] mt-0 sm:mt-[50px] ml-0 xl:ml-5 relative w-full z-10 overflow-visible sm:overflow-hidden">
+      <div className="flex justify-center items-start h-[300px] md:h-[400px] mt-0 sm:mt-[50px] ml-0 relative w-full z-10 overflow-visible sm:overflow-hidden">
         <div ref={frame1Ref} className="flex absolute top-3 md:top-7 -left-[235px] md:-left-[100px] lg:left-[30px] xl:left-[150px]">
           <Image
             src="/Hero1.png"
@@ -308,7 +308,7 @@ const successRate = 90;
             alt="frame2"
             width={280}
             height={300}
-            className="object-contain w-[250px] sm:w-[280px] h-auto rounded-2xl shadow-none sm:shadow-2xl"
+            className="object-contain w-[250px] sm:w-[280px] h-auto rounded-2xl shadow-none"
           />
         </div>
 

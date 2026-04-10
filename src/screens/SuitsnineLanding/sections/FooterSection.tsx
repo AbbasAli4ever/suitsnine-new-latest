@@ -35,12 +35,12 @@ export const FooterSection = () => {
   return (
     <footer className="relative w-full bg-transparent mx-auto z-0">
       <div className="relative w-full bg-[#ffffff] pt-[50px] sm:pt-[50px] md:pt-[50px] xl:pt-[50px] pb-0">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-12 lg:px-20 xl:px-[50px]">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 md:px-12 lg:px-20 xl:px-[50px]">
           <div className="flex flex-col gap-8 sm:gap-10 md:gap-12 xl:gap-[45px]">
-            <div className="flex flex-col xl:flex-row items-start gap-8 flex-wrap sm:gap-10 md:gap-16 lg:gap-20 xl:gap-24">
+            <div className="flex flex-col xl:flex-row items-start gap-8 flex-wrap sm:gap-10 md:gap-16 lg:gap-12 xl:gap-12">
               <div className="flex items-center gap-[5.08px] w-full lg:w-auto justify-start lg:justify-start">
                 <img
-                  className="w-48 sm:w-40 md:w-48 lg:w-72 h-auto"
+                  className="w-48 sm:w-40 md:w-48 lg:w-62 h-auto"
                   alt="Suitsnine"
                   src="/logo.svg"
                   data-aos="fade-up"
@@ -49,7 +49,7 @@ export const FooterSection = () => {
               </div>
 
               <div className="flex flex-col sm:flex-row items-start justify-center sm:justify-around gap-8 sm:gap-12 md:gap-20 lg:gap-28 xl:gap-36 flex-1 w-full">
-                <div className="flex flex-col sm:flex-row flex-wrap items-start justify-between sm:justify-evenly gap-8 flex-1 w-full sm:w-auto">
+                <div className="flex flex-col sm:flex-row flex-wrap items-start justify-between sm:justify-between gap-8 flex-1 w-full sm:w-auto">
                   
                   {/* Useful Links */}
                   <nav className="w-full sm:w-[149px]" data-aos="fade-up" data-aos-duration="1200">
@@ -57,10 +57,10 @@ export const FooterSection = () => {
                       <h3 className="font-inter text-[#00021D] font-bold text-headings text-2xl sm:text-2xl tracking-[0] leading-[27px] mb-4 sm:mb-6 md:mb-[31px]">
                         Useful Links
                       </h3>
-                      <ul className="[font-family:'Inter',Helvetica] font-normal text-headings text-md sm:text-base tracking-[0.40px] leading-8 sm:leading-10 md:leading-[46.5px]">
+                      <ul className="[font-family:'Inter',Helvetica] font-normal text-headings text-sm sm:text-base tracking-[0.40px] leading-8 sm:leading-10 md:leading-[46.5px]">
                         {usefulLinks.map((link, index) => (
                           <li key={index}>
-                            <Link href={link.url} className="hover:underline font-inter text-[#00021D] ">
+                            <Link href={link.url} className="hover:underline font-inter font-light text-sm text-[#00021D] ">
                               {link.name}
                             </Link>
                           </li>
@@ -83,12 +83,12 @@ export const FooterSection = () => {
                                 href={link.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="hover:underline font-inter text-[#00021D]"
+                                className="hover:underline font-inter text-sm  text-[#00021D]"
                               >
                                 {link.name}
                               </a>
                             ) : (
-                              <Link href={link.url} className="hover:underline font-inter text-[#00021D]">
+                              <Link href={link.url} className="hover:underline text-sm font-inter text-[#00021D]">
                                 {link.name}
                               </Link>
                             )}
@@ -111,7 +111,7 @@ export const FooterSection = () => {
                               href={link.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="hover:underline font-inter text-[#00021D]"
+                              className="hover:underline font-inter text-sm  text-[#00021D]"
                             >
                               {link.name}
                             </a>
@@ -129,8 +129,8 @@ export const FooterSection = () => {
                       <div className="font-inter font-normal text-headings text-sm sm:text-base tracking-[0.40px] leading-6 sm:leading-7">
                         {offices.map((office, index) => (
                           <div key={index} className="mb-4">
-                            <p className="font-semibold text-[#00021D]">{office.name}</p>
-                            <p className=" text-[#00021D]">{office.address}</p>
+                            <p className="font-semibold text-sm  text-[#00021D]">{office.name}</p>
+                            <p className=" text-sm  text-[#00021D]">{office.address}</p>
                           </div>
                         ))}
                       </div>
@@ -143,13 +143,28 @@ export const FooterSection = () => {
 
             <div className="relative">
               <Separator className="" />
-              <TextFade direction="up" className="py-6">
-                <p className="font-inter font-normal text-xs sm:text-sm md:text-[15px] leading-tight sm:leading-[15px] text-left">
-                  <span className="text-[#00021d] tracking-[0] leading-[22.5px]">
+
+              <TextFade direction="up" className="pt-6 pb-4">
+                <p className="font-inter font-normal text-[11px] text-[#6b7280] leading-relaxed text-left">
+                  Legal Disclaimer: Suitsnine is a registered business entity providing fund recovery consultation and legal escalation services in partnership with licensed legal professionals. Results referenced on this website, including recovery amounts, timelines, and success rates, are based on past case outcomes and are not a guarantee of future results. Individual case outcomes vary. The no-recovery, no-fee guarantee applies as defined in your individual service agreement. Suitsnine does not provide legal advice. All legal actions are executed by our licensed legal partners.
+                </p>
+              </TextFade>
+<div className="w-full flex flex-col sm:flex-row justify-between items-center">
+              <TextFade direction="up" className="pb-6">
+                <p className="font-inter font-normal text-[11px]  leading-tight sm:leading-[15px] text-left">
+                  <span className="text-[#6b7280] tracking-[0] leading-[22.5px]">
                     © 2026 Suitsnine All rights reserved
                   </span>
                 </p>
               </TextFade>
+               <TextFade direction="up" className="pb-6">
+                <p className="font-inter font-normal text-[11px] leading-tight sm:leading-[15px] text-left">
+                  <span className="text-[#6b7280] tracking-[0] leading-[22.5px]">
+                    All legal escalations executed in partnership with licensed legal professionals.
+                  </span>
+                </p>
+              </TextFade>
+              </div>
             </div>
 
           </div>

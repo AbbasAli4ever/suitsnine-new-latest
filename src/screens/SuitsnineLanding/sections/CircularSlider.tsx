@@ -27,14 +27,26 @@ const steps = [
 
 // Positions designed at DESIGN_WIDTH × DESIGN_HEIGHT
 const BASE_POSITIONS = [
-  { x: -23, y: -272 },
-  { x: 308.544, y: -170.129 }, //308.544px, -170.129px
-  { x: 470.702, y: 78.554 },
+  { x: -23, y: -310 },
+  { x: 308.544, y: -183 },
+  { x: 480.702, y: 45 },
   { hidden: true },
 ];
 const BASE_LEFT_POSITIONS = [
-  { x: -380.544, y: -140.129 },
-  { x: -500.702, y: 78.554 },
+  { x: -380.544, y: -153 },
+  { x: -520.702, y: 45 },
+];
+
+// Mobile-specific positions (designed at ~390px wide)
+const MOBILE_BASE_POSITIONS = [
+  { x: -50, y: -365 },
+  { x: 308.544, y: -200 },
+  { x: 520.702, y: 45 },
+  { hidden: true },
+];
+const MOBILE_BASE_LEFT_POSITIONS = [
+  { x: -400.544, y: -200 },
+  { x: -620, y: 45 },
 ];
 
 
@@ -86,13 +98,21 @@ useLayoutEffect(() => {
   /* ── GSAP scroll-pin ── */
   useLayoutEffect(() => {
     ScrollTrigger.normalizeScroll(true);
+
+    // Adjust pin start per breakpoint so heading isn't cut
+    const w = window.innerWidth;
+    const isLg = w >= 1024 && w < 1280;
+    const isMd = w >= 768 && w < 1024;
+    const isMobile = w < 768;
+    const startOffset = isLg ? "60px" : isMd ? "80px" : isMobile ? "50px" : "50px";
+
     const ctx = gsap.context(() => {
       gsap.to(
         {},
         {
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: "top top",
+            start: `top ${startOffset}`,
             end: "+=3000",
             scrub: true,
             pin: true,
@@ -103,7 +123,7 @@ useLayoutEffect(() => {
               setActive(
                 Math.min(
                   steps.length - 1,
-                  Math.floor(self.progress * steps.length),
+                  Math.round(self.progress * (steps.length - 1)),
                 ),
               );
             },
@@ -136,12 +156,12 @@ useLayoutEffect(() => {
   // All anchors are relative to the top of the rendered image
   const stepAnchorTop = imgTop + imgH * 0.65;
   const contentAnchorTop = imgTop + imgH * 0.48;
-  const paginationTop = imgTop + imgH * 0.87;
-  const dotsTop = imgTop + imgH * 0.95;
+  const paginationTop = imgTop + imgH * 0.70;
+  const dotsTop = imgTop + imgH * 0.77;
 
   return (
     <section ref={sectionRef} className="w-full">
-      <div className="h-screen bg-white overflow-hidden pt-[100px]  flex flex-col items-center">
+      <div className="h-screen bg-white overflow-hidden pt-[60px]  flex flex-col items-center">
         <div
           className="max-w-4xl mx-auto w-full px-6 pt-3 sm:pt-5 flex-shrink-0"
           data-aos="fade-up"
@@ -153,11 +173,11 @@ useLayoutEffect(() => {
           </div>
 
           <div className="text-center">
-            <h2 className="text-[36px] sm:text-[39px] md:text-[44px] leading-tight font-bold text-[#00021D]">
+            <h2 className="text-[36px] sm:text-[39px] md:text-[44px] font-bold text-[#00021D]">
               How We Release
             </h2>
             <h2
-              className="text-[49px] sm:text-[49px] lg:text-[56px] leading-[110%] font-bold italic bg-gradient-to-r from-[#1447E6] to-[#B039CE] bg-clip-text text-transparent"
+              className="text-[49px] sm:text-[49px] lg:text-[56px] leading-[80%] md:leading-[120%] font-bold italic bg-gradient-to-r from-[#1447E6] to-[#B039CE] bg-clip-text text-transparent"
               style={{ fontFamily: '"Times New Roman", serif' }}
             >
               Frozen Funds
@@ -168,11 +188,13 @@ useLayoutEffect(() => {
             A proven 4-step process that works every time.
           </p>
         </div>
+       
 
         <div
           ref={containerRef}
-          className="relative flex-1 min-h-0 w-full max-w-[1140px] mx-auto overflow-hidden mt-[50px] md:mt-[100px] "
+          className="relative flex-1 min-h-0 w-full max-w-[1140px] mx-auto mt-[50px] md:mt-[30px] xl:mt-[50px]"
         >
+           
           {/* Arc background — pinned to top */}
           <Image
             src="/Mask-group-2.png"
@@ -185,7 +207,7 @@ useLayoutEffect(() => {
             src="/Group-mobile-bg-2.svg"
             alt="semicircle"
             fill
-            className="object-contain object-top hidden max-[540px]:block"
+            className="object-cover object-top hidden max-[540px]:block scale-x-110"
             priority
           />
           <div
@@ -222,7 +244,7 @@ useLayoutEffect(() => {
           {/*For Mobile Adjustment */}
           <div
             className="absolute left-1/2 mobile w-full px-4 -translate-x-1/2 -translate-y-1/2  text-center max-[540px]:block hidden"
-            style={{ bottom: "120px" }}
+            style={{ bottom: "170px" }}
           >
             <h2
               className="font-bold text-[24px] bg-gradient-to-r from-[#1447E6] to-[#B039CE] bg-clip-text text-transparent"
@@ -248,16 +270,20 @@ useLayoutEffect(() => {
             {steps.map((_, i) => {
               let pos: { x: number; y: number } | { hidden: true };
 
+              const isMobileView = dims.w < 768;
+              const positions = isMobileView ? MOBILE_BASE_POSITIONS : BASE_POSITIONS;
+              const leftPositions = isMobileView ? MOBILE_BASE_LEFT_POSITIONS : BASE_LEFT_POSITIONS;
+
               if (i === active) {
-                pos = BASE_POSITIONS[0] as { x: number; y: number };
+                pos = positions[0] as { x: number; y: number };
               } else if (i > active) {
                 const idx = i - active;
-                pos = (BASE_POSITIONS[idx] ?? BASE_POSITIONS[3]) as
+                pos = (positions[idx] ?? positions[3]) as
                   | { x: number; y: number }
                   | { hidden: true };
               } else {
                 const idx = active - i - 1;
-                pos = (BASE_LEFT_POSITIONS[idx] ?? { hidden: true }) as
+                pos = (leftPositions[idx] ?? { hidden: true }) as
                   | { x: number; y: number }
                   | { hidden: true };
               }
@@ -275,19 +301,33 @@ useLayoutEffect(() => {
               return (
                 <div
                   key={i}
-                  className={`absolute rounded-md flex items-center justify-center text-[#00021D] transition-all duration-500 ${
-                    i === active
-                      ? "bg-[#EE952D] scale-110 text-white"
-                      : "bg-white shadow-[0px_0px_1px_0px_#00000036,0px_0px_1px_0px_#00000021,0px_0px_1px_0px_#0000000A,0px_0px_1px_0px_#00000000]"
-                  }`}
+                  className="absolute flex flex-col items-center transition-all duration-500"
                   style={{
                     transform: `translate(${pos.x * scale}px, ${pos.y * scale}px)`,
-                    width: "40px",
-                    height: "40px",
-                    fontSize: "20px",
                   }}
                 >
-                  {String(i + 1).padStart(2, "0")}
+                  {i === active && (
+                    <span
+                      className="font-medium mb-1 text-[#364153]"
+                      style={{ fontSize: isMobileView ? "9px" : "12px" }}
+                    >
+                      Step
+                    </span>
+                  )}
+                  <div
+                    className={`rounded-md flex items-center justify-center text-[#00021D] transition-all duration-500 ${
+                      i === active
+                        ? "bg-[#EE952D] scale-110 text-white"
+                        : "bg-white shadow-[0px_0px_1px_0px_#00000036,0px_0px_1px_0px_#00000021,0px_0px_1px_0px_#0000000A,0px_0px_1px_0px_#00000000]"
+                    }`}
+                    style={{
+                      width: isMobileView ? "28px" : "40px",
+                      height: isMobileView ? "28px" : "40px",
+                      fontSize: isMobileView ? "13px" : "20px",
+                    }}
+                  >
+                    {String(i + 1).padStart(2, "0")}
+                  </div>
                 </div>
               );
             })}
@@ -300,8 +340,8 @@ useLayoutEffect(() => {
            <p className="text-[#00021D] text-sm">{String(active + 1).padStart(2, "0")} / 04</p> 
           </div>
            <div
-            className="absolute left-1/2 -translate-x-1/2 text-[#00021D] text-sm z-40 whitespace-nowrap max-[540px]:block hidden"
-            style={{ bottom: 100 }}
+            className="absolute bottom-[150px] md:bottom-[100px] left-1/2 -translate-x-1/2 text-[#00021D] text-sm z-40 whitespace-nowrap max-[540px]:block hidden"
+            
           >
             {String(active + 1).padStart(2, "0")} / 04
           </div>
@@ -320,7 +360,7 @@ useLayoutEffect(() => {
             ))}
           </div>
           <div
-            className="absolute left-1/2 -translate-x-1/2 flex z-40 gap-2 max-[540px]:flex hidden"
+            className="absolute bottom-[50px] md:bottom-0 left-1/2 -translate-x-1/2 flex z-40 gap-2 max-[540px]:flex hidden"
             style={{ bottom: 130 }}
           >
             {steps.map((_, i) => (
